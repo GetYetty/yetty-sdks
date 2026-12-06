@@ -99,6 +99,8 @@ tags:
     description: Vendor-Credits Module
   - name: vendor-payments
     description: Vendor-Payments Module
+  - name: web-tabs
+    description: Web Tabs Module
 paths:
   /bankaccounts:
     x-mcp-group:
@@ -2894,6 +2896,43 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/update-billing-address-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.bills.UPDATE
+    parameters:
+      - name: bill_id
+        in: path
+        required: true
+        description: Unique identifier of the bill.
+        schema:
+          type: string
+        example: '460000000098765'
+      - $ref: '#/components/parameters/organization_id'
+  /bills/{bill_id}/address/shipping:
+    x-mcp-group:
+      - Bills
+    put:
+      tags:
+        - bills
+      operationId: update_bill_shipping_address
+      x-mcp-operation-type: update
+      summary: Update shipping address
+      description: Updates the shipping address of a bill.
+      x-node_available_in:
+        - in
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update-shipping-address-request'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/update-shipping-address-response'
       deprecated: false
       security:
         - Zoho_Auth:
@@ -23845,6 +23884,43 @@ paths:
           type: string
         example: 982000000567240
       - $ref: '#/components/parameters/organization_id'
+  /recurringbills/{recurring_bill_id}/address/shipping:
+    x-mcp-group:
+      - Recurring Bills
+    put:
+      tags:
+        - recurring-bills
+      operationId: update_recurring_bill_shipping_address
+      x-mcp-operation-type: update
+      summary: Update shipping address
+      description: Updates the shipping address of a recurring bill.
+      x-node_available_in:
+        - in
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update-shipping-address-request'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/update-shipping-address-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.bills.UPDATE
+    parameters:
+      - name: recurring_bill_id
+        in: path
+        required: true
+        description: Unique identifier of the recurring bill.
+        schema:
+          type: string
+        example: 982000000567240
+      - $ref: '#/components/parameters/organization_id'
   /recurring_bills/{recurring_bill_id}:
     x-mcp-group:
       - Recurring Bills
@@ -30780,6 +30856,43 @@ paths:
           type: string
         example: '3000000002075'
       - $ref: '#/components/parameters/organization_id'
+  /vendorcredits/{vendor_credit_id}/address/shipping:
+    x-mcp-group:
+      - Vendor Credits
+    put:
+      tags:
+        - vendor-credits
+      operationId: update_vendor_credit_shipping_address
+      x-mcp-operation-type: update
+      summary: Update shipping address
+      description: Updates the shipping address of a vendor credit.
+      x-node_available_in:
+        - in
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update-shipping-address-request'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/update-shipping-address-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.debitnotes.UPDATE
+    parameters:
+      - name: vendor_credit_id
+        in: path
+        required: true
+        description: Unique identifier of the vendor credit.
+        schema:
+          type: string
+        example: '3000000002075'
+      - $ref: '#/components/parameters/organization_id'
   /vendorcredits/{vendor_credit_id}/status/open:
     x-mcp-group:
       - Vendor Credits
@@ -31871,6 +31984,218 @@ paths:
         schema:
           type: string
         example: '460000000053219'
+      - $ref: '#/components/parameters/organization_id'
+  /settings/tabs:
+    x-mcp-group:
+      - Web Tabs
+    get:
+      tags:
+        - web-tabs
+      operationId: list_web_tabs
+      x-mcp-operation-type: read
+      summary: List web tabs
+      description: List all the web tabs configured for the organization.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/list-web-tabs-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.settings.READ
+    post:
+      tags:
+        - web-tabs
+      operationId: create_web_tab
+      x-mcp-operation-type: create
+      summary: Create a web tab
+      description: Create a new web tab for the organization.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create-web-tab-request'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/create-web-tab-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.settings.CREATE
+    parameters:
+      - $ref: '#/components/parameters/organization_id'
+  /settings/tabs/{webtab_id}:
+    x-mcp-group:
+      - Web Tabs
+    get:
+      tags:
+        - web-tabs
+      operationId: get_web_tab
+      x-mcp-operation-type: read
+      summary: Get a web tab
+      description: Get the details of a specific web tab.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/get-web-tab-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.settings.READ
+    put:
+      tags:
+        - web-tabs
+      operationId: update_web_tab
+      x-mcp-operation-type: update
+      summary: Update a web tab
+      description: Update an existing web tab.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update-web-tab-request'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/update-web-tab-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.settings.UPDATE
+    delete:
+      tags:
+        - web-tabs
+      operationId: delete_web_tab
+      x-mcp-operation-type: delete
+      summary: Delete a web tab
+      description: Delete an existing web tab.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/delete-web-tab-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.settings.DELETE
+    parameters:
+      - name: webtab_id
+        in: path
+        required: true
+        description: Unique identifier of the web tab.
+        schema:
+          type: string
+        example: '982000000567001'
+      - $ref: '#/components/parameters/organization_id'
+  /settings/tabs/{webtab_id}/status:
+    x-mcp-group:
+      - Web Tabs
+    post:
+      tags:
+        - web-tabs
+      operationId: update_web_tab_status
+      x-mcp-operation-type: update
+      summary: Update web tab status
+      description: Activate or deactivate a web tab.
+      parameters:
+        - name: active
+          in: query
+          description: Set to <code>true</code> to activate or <code>false</code> to deactivate the web tab.
+          required: true
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/update-web-tab-status-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.settings.CREATE
+    parameters:
+      - name: webtab_id
+        in: path
+        required: true
+        description: Unique identifier of the web tab.
+        schema:
+          type: string
+        example: '982000000567001'
+      - $ref: '#/components/parameters/organization_id'
+  /settings/portal/tabs:
+    x-mcp-group:
+      - Web Tabs
+    get:
+      tags:
+        - web-tabs
+      operationId: list_portal_web_tabs
+      x-mcp-operation-type: read
+      summary: List portal web tabs
+      description: List all web tabs shared with portal users, including inactive web tabs. Check <code>is_active</code> to see whether a web tab is active. This list is not paginated.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/list-portal-web-tabs-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.settings.READ
+    parameters:
+      - $ref: '#/components/parameters/organization_id'
+  /settings/tabs/{webtab_id}/debug:
+    x-mcp-group:
+      - Web Tabs
+    post:
+      tags:
+        - web-tabs
+      operationId: debug_web_tab_jwt
+      x-mcp-operation-type: read
+      summary: Debug a web tab token
+      description: Verify the signature and expiration of a JSON Web Token issued for a web tab, and return the decoded payload. The web tab must have JSON Web Token authentication enabled.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/debug-web-tab-jwt-request'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/debug-web-tab-jwt-response'
+      deprecated: false
+      security:
+        - Zoho_Auth:
+            - ZohoBooks.settings.CREATE
+    parameters:
+      - name: webtab_id
+        in: path
+        required: true
+        description: Unique identifier of the web tab.
+        schema:
+          type: string
+        example: '982000000567001'
       - $ref: '#/components/parameters/organization_id'
 components:
   schemas:
@@ -35309,6 +35634,27 @@ components:
       x-node_available_in:
         - in
       x-node_unavailable_in: []
+    shipping_gst_no:
+      description: 'GSTIN or URP of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 15 characters.'
+      type: string
+      example: 22AAAAA0000A1Z5
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    shipping_trader_name:
+      description: 'Trader name of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 100 characters.'
+      type: string
+      example: Zylker Traders
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    shipping_legal_name:
+      description: 'Legal name of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 100 characters.'
+      type: string
+      example: Zylker Traders Private Limited
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
     tax_reg_no:
       description: Tax Registration Number (TRN) of the vendor.
       type: string
@@ -35853,6 +36199,12 @@ components:
           $ref: '#/components/schemas/permit_number'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         gst_treatment:
           $ref: '#/components/schemas/gst_treatment'
         tax_treatment:
@@ -35965,6 +36317,22 @@ components:
           $ref: '#/components/schemas/balance'
         billing_address:
           $ref: '#/components/schemas/billing_address'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        shipping_address:
+          $ref: '#/components/schemas/shipping_address'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        delivery_customer_name:
+          $ref: '#/components/schemas/delivery_customer_name'
+        delivery_address:
+          $ref: '#/components/schemas/delivery_address'
         payments:
           $ref: '#/components/schemas/payments'
         vendor_credits:
@@ -36111,6 +36479,12 @@ components:
           $ref: '#/components/schemas/is_reverse_charge_applied'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         tax_reg_no:
           $ref: '#/components/schemas/tax_reg_no'
         registration_details:
@@ -36241,6 +36615,16 @@ components:
           $ref: '#/components/schemas/terms'
         approvers:
           $ref: '#/components/schemas/approvers'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
     create-a-bill-response:
       type: object
       properties:
@@ -36362,6 +36746,12 @@ components:
           $ref: '#/components/schemas/is_reverse_charge_applied'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         tax_reg_no:
           $ref: '#/components/schemas/tax_reg_no'
         registration_details:
@@ -36484,6 +36874,16 @@ components:
           $ref: '#/components/schemas/terms'
         approvers:
           $ref: '#/components/schemas/approvers'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
     update-a-bill-response:
       type: object
       properties:
@@ -36805,6 +37205,222 @@ components:
       x-node_available_in:
         - uae
       x-node_unavailable_in: []
+    shipping_address_id:
+      description: Unique identifier of the shipping address of the bill.
+      type: string
+      example: '460000000044031'
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    shipping_address:
+      description: Shipping address of the bill.
+      type: object
+      properties:
+        company_name:
+          description: Company name at the shipping address.
+          type: string
+          example: Bowman and Co
+        address:
+          description: Address line 1 of the shipping address.
+          type: string
+          example: 123 Main St
+        street2:
+          description: Address line 2 of the shipping address.
+          type: string
+          example: Suite 100
+        city:
+          description: City of the shipping address.
+          type: string
+          example: New York
+        state:
+          description: State or province of the shipping address.
+          type: string
+          example: New York
+        zip:
+          description: ZIP or postal code of the shipping address.
+          type: string
+          example: '10001'
+        country:
+          description: Country of the shipping address.
+          type: string
+          example: US
+        fax:
+          description: Fax number of the shipping address.
+          type: string
+          example: ''
+        phone:
+          description: Phone number of the shipping address.
+          type: string
+          example: +1-212-555-0100
+        attention:
+          description: Attention person at the shipping address.
+          type: string
+          example: John Smith
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    delivery_attention:
+      description: 'Attention person at the Deliver To address of the bill. Maximum length: 100 characters.'
+      type: string
+      example: Tony
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    delivery_org_address_id:
+      description: Unique identifier of the organization, warehouse or location address used as the Deliver To address of the bill.
+      type: string
+      example: '4815000000044077'
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    delivery_customer_id:
+      description: Unique identifier of the customer whose address is used as the Deliver To address of the bill.
+      type: string
+      example: '4815000000044066'
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    delivery_customer_address_id:
+      description: Unique identifier of the customer address used as the Deliver To address of the bill. Use it along with <code>delivery_customer_id</code>.
+      type: string
+      example: '460000000026061'
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    delivery_customer_name:
+      description: Name of the customer whose address is used as the Deliver To address of the bill.
+      type: string
+      example: Tony
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    delivery_address:
+      description: Deliver To address of the bill.
+      type: object
+      properties:
+        address_id:
+          description: Unique identifier of the Deliver To address.
+          type: string
+          example: '460000000026061'
+        address:
+          description: Address line 1 of the Deliver To address.
+          type: string
+          example: 123 Main St
+        street2:
+          description: Address line 2 of the Deliver To address.
+          type: string
+          example: Suite 100
+        city:
+          description: City of the Deliver To address.
+          type: string
+          example: New York
+        state:
+          description: State or province of the Deliver To address.
+          type: string
+          example: New York
+        country:
+          description: Country of the Deliver To address.
+          type: string
+          example: US
+        zip:
+          description: ZIP or postal code of the Deliver To address.
+          type: string
+          example: '10001'
+        phone:
+          description: Phone number of the Deliver To address.
+          type: string
+          example: +1-212-555-0100
+        attention:
+          description: Attention person at the Deliver To address.
+          type: string
+          example: John Smith
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    update-shipping-address-request:
+      type: object
+      properties:
+        company_name:
+          description: Company name at the shipping address.
+          type: string
+          example: Bowman and Co
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        address:
+          description: 'Address line 1 of the shipping address. Maximum length: 500 characters.'
+          type: string
+          example: 123 Main St
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        street2:
+          description: 'Address line 2 of the shipping address. Maximum length: 255 characters.'
+          type: string
+          example: Suite 100
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        city:
+          description: 'City of the shipping address. Maximum length: 50 characters.'
+          type: string
+          example: New York
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        state:
+          description: 'State or province of the shipping address. Maximum length: 50 characters.'
+          type: string
+          example: New York
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        zip:
+          description: 'ZIP or postal code of the shipping address. Maximum length: 50 characters.'
+          type: string
+          example: '10001'
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        country:
+          description: 'Country of the shipping address. Maximum length: 50 characters.'
+          type: string
+          example: US
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        fax:
+          description: 'Fax number of the shipping address. Maximum length: 50 characters.'
+          type: string
+          example: ''
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        phone:
+          description: 'Phone number of the shipping address. Maximum length: 50 characters.'
+          type: string
+          example: +1-212-555-0100
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+        attention:
+          description: 'Attention person at the shipping address. Maximum length: 100 characters.'
+          type: string
+          example: John Smith
+          x-node_available_in:
+            - in
+          x-node_unavailable_in: []
+    update-shipping-address-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 0
+          readOnly: true
+        message:
+          type: string
+          example: Shipping address updated
+          readOnly: true
     category-response:
       type: object
       properties:
@@ -37905,6 +38521,8 @@ components:
           $ref: '#/components/schemas/tax_regime'
         legal_name:
           $ref: '#/components/schemas/legal_name'
+        trader_name:
+          $ref: '#/components/schemas/trader_name'
         is_tds_registered:
           $ref: '#/components/schemas/is_tds_registered'
         gst_treatment:
@@ -38261,6 +38879,7 @@ components:
       x-node_available_in:
         - mx
         - uae
+        - in
       x-node_unavailable_in: []
     is_tds_registered:
       description: Indicates whether the contact is registered for Tax Deducted at Source (TDS) in Mexico.
@@ -38357,38 +38976,14 @@ components:
       description: State or province code for the address. Max-length [100].
       type: string
       example: CA
-    shipping_address:
-      description: Shipping address information for the contact.
-      type: object
-      properties:
-        attention:
-          $ref: '#/components/schemas/attention'
-        address:
-          $ref: '#/components/schemas/address'
-        street2:
-          $ref: '#/components/schemas/street2'
-        state_code:
-          $ref: '#/components/schemas/state_code'
-        city:
-          $ref: '#/components/schemas/city'
-        state:
-          $ref: '#/components/schemas/state'
-        zip:
-          $ref: '#/components/schemas/zip'
-        country:
-          $ref: '#/components/schemas/country'
-        fax:
-          $ref: '#/components/schemas/fax'
-        phone:
-          description: The contact phone number associated with the address. Max-length [50]
-          type: string
-          example: +1-925-921-9201
     address_info:
       description: Additional address information for the contact.
       type: object
       properties:
         address_id:
           $ref: '#/components/schemas/address_id'
+        company_name:
+          $ref: '#/components/schemas/address_company_name'
         attention:
           $ref: '#/components/schemas/attention'
         address:
@@ -38409,6 +39004,8 @@ components:
           description: The contact phone number associated with the address. Max-length [50]
           type: string
           example: +1-925-921-9201
+        tax_info_id:
+          $ref: '#/components/schemas/address_tax_info_id'
     default_templates:
       type: object
       properties:
@@ -38592,6 +39189,8 @@ components:
           $ref: '#/components/schemas/tax_regime'
         legal_name:
           $ref: '#/components/schemas/legal_name'
+        trader_name:
+          $ref: '#/components/schemas/trader_name'
         registration_details:
           $ref: '#/components/schemas/registration_details'
         place_of_supply:
@@ -38807,6 +39406,8 @@ components:
           $ref: '#/components/schemas/tax_regime'
         legal_name:
           $ref: '#/components/schemas/legal_name'
+        trader_name:
+          $ref: '#/components/schemas/trader_name'
         registration_details:
           $ref: '#/components/schemas/registration_details'
         place_of_supply:
@@ -38907,6 +39508,8 @@ components:
               $ref: '#/components/schemas/tax_regime'
             legal_name:
               $ref: '#/components/schemas/legal_name'
+            trader_name:
+              $ref: '#/components/schemas/trader_name'
             is_tds_registered:
               $ref: '#/components/schemas/is_tds_registered'
             vat_treatment:
@@ -39055,6 +39658,8 @@ components:
               $ref: '#/components/schemas/tax_regime'
             legal_name:
               $ref: '#/components/schemas/legal_name'
+            trader_name:
+              $ref: '#/components/schemas/trader_name'
             is_tds_registered:
               $ref: '#/components/schemas/is_tds_registered'
             vat_treatment:
@@ -39360,6 +39965,8 @@ components:
     add-additional-address-request:
       type: object
       properties:
+        company_name:
+          $ref: '#/components/schemas/address_company_name'
         attention:
           $ref: '#/components/schemas/attention'
         address:
@@ -39380,6 +39987,8 @@ components:
           description: The contact phone number associated with the address. Max-length [50]
           type: string
           example: +1-925-921-9201
+        tax_info_id:
+          $ref: '#/components/schemas/address_tax_info_id'
     add-additional-address-response:
       type: object
       properties:
@@ -39398,6 +40007,8 @@ components:
         - address_id
       type: object
       properties:
+        company_name:
+          $ref: '#/components/schemas/address_company_name'
         attention:
           $ref: '#/components/schemas/attention'
         address:
@@ -39418,6 +40029,8 @@ components:
           description: The contact phone number associated with the address. Max-length [50]
           type: string
           example: +1-925-921-9201
+        tax_info_id:
+          $ref: '#/components/schemas/address_tax_info_id'
         address_id:
           description: 'Address id of the address. Note: This value is a set of numeric characters.'
           type: string
@@ -40516,6 +41129,27 @@ components:
           type: string
           description: Content of the comment.
           example: Followed up on outstanding balance.
+    trader_name:
+      description: 'Trade name of the contact. Maximum length: 100 characters.'
+      type: string
+      example: Zylker Trading LLC
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    address_company_name:
+      description: 'Name of the company at the address. Applicable only for vendors. Maximum length: 100 characters.'
+      type: string
+      example: Bowman and Co
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
+    address_tax_info_id:
+      description: Unique identifier of the tax information linked to the address.
+      type: string
+      example: '460000000070001'
+      x-node_available_in:
+        - in
+      x-node_unavailable_in: []
     creditnote-response:
       type: object
       properties:
@@ -40663,27 +41297,6 @@ components:
           $ref: '#/components/schemas/notes'
         terms:
           $ref: '#/components/schemas/terms'
-    shipping_gst_no:
-      description: GSTIN of the shipping party, when it differs from the billed customer. Used for e-Way Bill and e-Invoice compliance. Max-length [15].
-      type: string
-      example: 22AAAAA0000A1Z5
-      x-node_available_in:
-        - in
-      x-node_unavailable_in: []
-    shipping_trader_name:
-      description: Trade name of the shipping party, when it differs from the billed customer. Used for e-Way Bill and e-Invoice compliance. Max-length [100].
-      type: string
-      example: ABC Traders
-      x-node_available_in:
-        - in
-      x-node_unavailable_in: []
-    shipping_legal_name:
-      description: Legal name of the shipping party, when it differs from the billed customer. Used for e-Invoice compliance. Max-length [100].
-      type: string
-      example: ABC Traders Pvt Ltd
-      x-node_available_in:
-        - in
-      x-node_unavailable_in: []
     cfdi_usage:
       description: 'Choose CFDI Usage.</br>Allowed values: <code>acquisition_of_merchandise</code>, <code>return_discount_bonus</code>, <code>general_expense</code>, <code>buildings</code>, <code>furniture_office_equipment</code>, <code>transport_equipment</code>, <code>computer_equipmentdye_molds_tools</code>, <code>telephone_communication</code>, <code>satellite_communication</code>, <code>other_machinery_equipment</code>, <code>hospital_expense</code>, <code>medical_expense_disability</code>, <code>funeral_expense</code>, <code>donation</code>, <code>interest_mortage_loans</code>, <code>contribution_sar</code>, <code>medical_expense_insurance_pormium</code>, <code>school_transportation_expense</code>, <code>deposit_saving_account</code>, <code>payment_educational_service</code>, <code>no_tax_effect</code>, <code>payment</code>, <code>payroll</code>.'
       type: string
@@ -41889,44 +42502,6 @@ components:
                 $ref: '#/components/schemas/subject'
               date:
                 $ref: '#/components/schemas/date'
-    update-shipping-address-request:
-      type: object
-      properties:
-        address:
-          description: Billing address for the invoice
-          type: string
-          example: Suite 125, McMillan Avenue
-        city:
-          description: City of the customer's billing address.
-          type: string
-          example: San Francisco
-        state:
-          description: State of the customer's billing address.
-          type: string
-          example: CA
-        zip:
-          description: Zip code of the customer's billing address.
-          type: string
-          example: 94134
-        country:
-          description: Country of the customer's billing address.
-          type: string
-          example: USA
-        fax:
-          description: Customer's fax number.
-          type: string
-          example: +1-925-924-9600
-    update-shipping-address-response:
-      type: object
-      properties:
-        code:
-          type: integer
-          example: 0
-          readOnly: true
-        message:
-          type: string
-          example: Shipping address updated
-          readOnly: true
     list-credit-note-template-response:
       type: object
       properties:
@@ -48979,10 +49554,6 @@ components:
       description: 'Unique identifier of the billing address to be used for this invoice. Use the `billing_address_id` returned by the Addresses API for the same customer and organization. This address appears on the invoice document and is used for billing purposes. If omitted, the customer''s default billing address will be used. Note: This value is a set of numeric characters.'
       type: string
       example: '218500000000142012'
-    shipping_address_id:
-      description: 'Unique identifier of the shipping address to be used for this invoice. Use the `shipping_address_id` returned by the Addresses API for the same customer and organization. This address appears on the invoice document and is used for delivery purposes. If omitted, the customer''s default shipping address will be used. Note: This value is a set of numeric characters.'
-      type: string
-      example: '218500000000142014'
     automatic_tax_enabled:
       description: Boolean flag that enables automated sales tax calculation for the invoice or line item. Set to <code>true</code> together with <code>tax_selection_mode</code> as <code>automated</code> on create or update. For manual tax, omit this field or set <code>tax_selection_mode</code> to <code>manual</code>. When this field and <code>tax_selection_mode</code> are both omitted on API create, the invoice defaults to manual tax mode.
       type: boolean
@@ -56617,12 +57188,6 @@ components:
       description: The expected delivery date when the goods or services ordered in this purchase order should be received. This date is used for planning, scheduling, and tracking deliveries. It helps in managing inventory, coordinating with vendors, and ensuring timely receipt of ordered items. The date should be in YYYY-MM-DD format and is typically communicated to the vendor as part of the purchase order terms.
       type: string
       example: '2014-02-10'
-    delivery_org_address_id:
-      description: 'Unique identifier of the organization address where the goods or services from this purchase order should be delivered. This field specifies the delivery location within your organization, such as a warehouse, office, or branch location. The address details are retrieved from your organization''s address book and displayed on the purchase order for vendor reference. Note: This value is a set of numeric characters.'
-      type: string
-    delivery_customer_id:
-      description: 'Unique identifier of the customer for whom the goods or services in this purchase order are being procured. This field is used when the purchase order is created on behalf of a customer, such as in drop-shipping scenarios or when procuring items for specific customer projects. The customer information may be displayed on the purchase order for vendor reference. Note: This value is a set of numeric characters.'
-      type: string
     organization_address_id:
       description: 'ID of organization address. Note: This value is a set of numeric characters.'
       type: string
@@ -56689,37 +57254,6 @@ components:
     is_one_off_address:
       type: boolean
       example: true
-    delivery_address:
-      type: object
-      properties:
-        zip:
-          $ref: '#/components/schemas/zip'
-        is_verifiable:
-          $ref: '#/components/schemas/is_verifiable'
-        state:
-          $ref: '#/components/schemas/state'
-        address1:
-          $ref: '#/components/schemas/address1'
-        address2:
-          $ref: '#/components/schemas/address2'
-        is_valid:
-          $ref: '#/components/schemas/is_valid'
-        city:
-          $ref: '#/components/schemas/city'
-        country:
-          $ref: '#/components/schemas/country'
-        address:
-          $ref: '#/components/schemas/address'
-        email:
-          $ref: '#/components/schemas/email'
-        is_primary:
-          $ref: '#/components/schemas/is_primary'
-        organization_address_id:
-          $ref: '#/components/schemas/organization_address_id'
-        phone:
-          $ref: '#/components/schemas/phone'
-        is_verified:
-          $ref: '#/components/schemas/is_verified'
     purchaseorder:
       type: object
       properties:
@@ -56731,6 +57265,12 @@ components:
           $ref: '#/components/schemas/vat_treatment'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         gst_treatment:
           $ref: '#/components/schemas/gst_treatment'
         tax_treatment:
@@ -56886,6 +57426,12 @@ components:
           $ref: '#/components/schemas/tax_treatment'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         source_of_supply:
           $ref: '#/components/schemas/source_of_supply'
         destination_of_supply:
@@ -57089,6 +57635,12 @@ components:
           $ref: '#/components/schemas/tax_treatment'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         source_of_supply:
           $ref: '#/components/schemas/source_of_supply'
         destination_of_supply:
@@ -58425,6 +58977,12 @@ components:
           $ref: '#/components/schemas/gst_treatment'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         tax_treatment:
           $ref: '#/components/schemas/tax_treatment'
         vat_treatment:
@@ -58483,6 +59041,22 @@ components:
           $ref: '#/components/schemas/is_discount_before_tax'
         tags:
           $ref: '#/components/schemas/tags_response'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        shipping_address:
+          $ref: '#/components/schemas/shipping_address'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        delivery_customer_name:
+          $ref: '#/components/schemas/delivery_customer_name'
+        delivery_address:
+          $ref: '#/components/schemas/delivery_address'
     create-a-recurring-bill-request:
       required:
         - vendor_id
@@ -58512,6 +59086,12 @@ components:
           $ref: '#/components/schemas/gst_treatment'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         tax_treatment:
           $ref: '#/components/schemas/tax_treatment'
         vat_treatment:
@@ -58626,6 +59206,16 @@ components:
           example: ''
         tags:
           $ref: '#/components/schemas/tags'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
     create-a-recurring-bill-response:
       type: object
       properties:
@@ -58687,6 +59277,12 @@ components:
           $ref: '#/components/schemas/gst_treatment'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         tax_treatment:
           $ref: '#/components/schemas/tax_treatment'
         vat_treatment:
@@ -58803,6 +59399,16 @@ components:
           example: ''
         tags:
           $ref: '#/components/schemas/tags'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
     update-a-recurring-bill-response:
       type: object
       properties:
@@ -68244,6 +68850,12 @@ components:
           $ref: '#/components/schemas/place_of_supply'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         gst_treatment:
           $ref: '#/components/schemas/gst_treatment'
         tax_treatment:
@@ -68410,6 +69022,22 @@ components:
           $ref: '#/components/schemas/created_time'
         last_modified_time:
           $ref: '#/components/schemas/last_modified_time'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        shipping_address:
+          $ref: '#/components/schemas/shipping_address'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        delivery_customer_name:
+          $ref: '#/components/schemas/delivery_customer_name'
+        delivery_address:
+          $ref: '#/components/schemas/delivery_address'
     apply_to_bills:
       type: object
       properties:
@@ -68596,6 +69224,12 @@ components:
           $ref: '#/components/schemas/tax_treatment'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         source_of_supply:
           $ref: '#/components/schemas/source_of_supply'
         destination_of_supply:
@@ -68626,6 +69260,16 @@ components:
           $ref: '#/components/schemas/custom_fields'
         tags:
           $ref: '#/components/schemas/tags'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
     create-a-vendor-credit-response:
       type: object
       properties:
@@ -68708,6 +69352,12 @@ components:
           $ref: '#/components/schemas/tax_treatment'
         gst_no:
           $ref: '#/components/schemas/gst_no'
+        shipping_gst_no:
+          $ref: '#/components/schemas/shipping_gst_no'
+        shipping_trader_name:
+          $ref: '#/components/schemas/shipping_trader_name'
+        shipping_legal_name:
+          $ref: '#/components/schemas/shipping_legal_name'
         source_of_supply:
           $ref: '#/components/schemas/source_of_supply'
         destination_of_supply:
@@ -68738,6 +69388,16 @@ components:
           $ref: '#/components/schemas/custom_fields'
         tags:
           $ref: '#/components/schemas/tags'
+        shipping_address_id:
+          $ref: '#/components/schemas/shipping_address_id'
+        delivery_org_address_id:
+          $ref: '#/components/schemas/delivery_org_address_id'
+        delivery_customer_id:
+          $ref: '#/components/schemas/delivery_customer_id'
+        delivery_customer_address_id:
+          $ref: '#/components/schemas/delivery_customer_address_id'
+        attention:
+          $ref: '#/components/schemas/delivery_attention'
     update-vendor-credit-response:
       type: object
       properties:
@@ -68766,6 +69426,12 @@ components:
               $ref: '#/components/schemas/place_of_supply'
             gst_no:
               $ref: '#/components/schemas/gst_no'
+            shipping_gst_no:
+              $ref: '#/components/schemas/shipping_gst_no'
+            shipping_trader_name:
+              $ref: '#/components/schemas/shipping_trader_name'
+            shipping_legal_name:
+              $ref: '#/components/schemas/shipping_legal_name'
             gst_treatment:
               $ref: '#/components/schemas/gst_treatment'
             tax_treatment:
@@ -68948,6 +69614,22 @@ components:
               $ref: '#/components/schemas/last_modified_time'
             tags:
               $ref: '#/components/schemas/tags_response'
+            shipping_address_id:
+              $ref: '#/components/schemas/shipping_address_id'
+            shipping_address:
+              $ref: '#/components/schemas/shipping_address'
+            attention:
+              $ref: '#/components/schemas/delivery_attention'
+            delivery_org_address_id:
+              $ref: '#/components/schemas/delivery_org_address_id'
+            delivery_customer_id:
+              $ref: '#/components/schemas/delivery_customer_id'
+            delivery_customer_address_id:
+              $ref: '#/components/schemas/delivery_customer_address_id'
+            delivery_customer_name:
+              $ref: '#/components/schemas/delivery_customer_name'
+            delivery_address:
+              $ref: '#/components/schemas/delivery_address'
     get-vendor-credit-response:
       type: object
       properties:
@@ -68980,6 +69662,12 @@ components:
               $ref: '#/components/schemas/place_of_supply'
             gst_no:
               $ref: '#/components/schemas/gst_no'
+            shipping_gst_no:
+              $ref: '#/components/schemas/shipping_gst_no'
+            shipping_trader_name:
+              $ref: '#/components/schemas/shipping_trader_name'
+            shipping_legal_name:
+              $ref: '#/components/schemas/shipping_legal_name'
             gst_treatment:
               $ref: '#/components/schemas/gst_treatment'
             tax_treatment:
@@ -69140,6 +69828,22 @@ components:
               $ref: '#/components/schemas/created_time'
             last_modified_time:
               $ref: '#/components/schemas/last_modified_time'
+            shipping_address_id:
+              $ref: '#/components/schemas/shipping_address_id'
+            shipping_address:
+              $ref: '#/components/schemas/shipping_address'
+            attention:
+              $ref: '#/components/schemas/delivery_attention'
+            delivery_org_address_id:
+              $ref: '#/components/schemas/delivery_org_address_id'
+            delivery_customer_id:
+              $ref: '#/components/schemas/delivery_customer_id'
+            delivery_customer_address_id:
+              $ref: '#/components/schemas/delivery_customer_address_id'
+            delivery_customer_name:
+              $ref: '#/components/schemas/delivery_customer_name'
+            delivery_address:
+              $ref: '#/components/schemas/delivery_address'
     delete-vendor-credit-response:
       type: object
       properties:
@@ -70257,6 +70961,540 @@ components:
           items:
             type: string
           example: []
+    web-tab-response:
+      type: object
+      properties:
+        tab_id:
+          type: string
+          description: Unique identifier of the web tab.
+          example: '982000000567001'
+        name:
+          type: string
+          description: Name of the web tab.
+          example: new-tab
+        placeholder:
+          type: string
+          description: 'Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.'
+          example: tb_new_tab
+        tab_source:
+          type: string
+          description: 'Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.'
+          example: url
+        url:
+          type: string
+          description: URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.
+          example: https://www.zylker.com/login
+        shared_mode:
+          type: string
+          description: 'Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.'
+          example: selected
+        shared_to:
+          type: array
+          description: Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.
+          items:
+            $ref: '#/components/schemas/web-tab-shared-to-response'
+        portal_webtab:
+          type: boolean
+          description: Whether this web tab is available in the customer and vendor portals.
+          example: false
+        is_zoho_url:
+          type: boolean
+          description: Whether the URL is a Zoho URL.
+          example: false
+        is_active:
+          type: boolean
+          description: Whether the web tab is active.
+          example: true
+        is_from_plugin:
+          type: boolean
+          description: Whether the web tab was installed from a plugin.
+          example: false
+        is_jwt_enabled:
+          type: boolean
+          description: Whether JSON Web Token authentication is enabled for the web tab.
+          example: true
+        jwt_secret:
+          type: string
+          description: Masked signing secret of the web tab JSON Web Token. Only the last four characters are visible. Returned in single web tab responses only, not in the list response.
+          example: '****************************************TnA='
+        jwt_validity:
+          type: integer
+          description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.'
+          example: 600
+        updated_time:
+          type: string
+          description: Date when the web tab was last updated.
+          example: 25/11/2026
+    web-tab-list-item:
+      type: object
+      description: Web tab object returned in list and status change responses. jwt_secret is not included in these responses. shared_to is included only when shared_mode is selected.
+      properties:
+        tab_id:
+          type: string
+          description: Unique identifier of the web tab.
+          example: '232909000003611001'
+        name:
+          type: string
+          description: Name of the web tab.
+          example: new-tab
+        placeholder:
+          type: string
+          description: 'Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.'
+          example: tb_new_tab
+        tab_source:
+          type: string
+          description: 'Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.'
+          example: url
+        url:
+          type: string
+          description: URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.
+          example: https://www.zylker.com/login
+        shared_mode:
+          type: string
+          description: 'Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.'
+          example: selected
+        shared_to:
+          type: array
+          description: Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.
+          items:
+            $ref: '#/components/schemas/web-tab-shared-to-response'
+        portal_webtab:
+          type: boolean
+          description: Whether this web tab is available in the customer and vendor portals.
+          example: false
+        is_zoho_url:
+          type: boolean
+          description: Whether the URL is a Zoho URL.
+          example: false
+        is_active:
+          type: boolean
+          description: Whether the web tab is active.
+          example: true
+        is_from_plugin:
+          type: boolean
+          description: Whether the web tab was installed from a plugin.
+          example: false
+        is_jwt_enabled:
+          type: boolean
+          description: Whether JSON Web Token authentication is enabled for the web tab.
+          example: true
+        jwt_validity:
+          type: integer
+          description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.'
+          example: 600
+        updated_time:
+          type: string
+          description: Date when the web tab was last updated.
+          example: 25/11/2026
+    web-tab-shared-to-response:
+      type: object
+      required:
+        - shared_type
+      properties:
+        shared_type:
+          type: string
+          description: 'Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.'
+          example: user
+        shared_type_formatted:
+          type: string
+          description: Display value of the sharing type. For example, <code>Users</code> or <code>Roles</code>.
+          example: Users
+        shared_id:
+          type: string
+          description: Unique identifier of the user or role.
+          example: '982000000567201'
+        display_name:
+          type: string
+          description: Name of the user or role.
+          example: Kavitha
+        permission:
+          type: string
+          description: Permission level of the user or role.
+          example: write
+        role_name:
+          type: string
+          description: Role of the user. Returned when <code>shared_type</code> is <code>user</code>.
+          maxLength: 200
+          example: Admin
+        email_id:
+          type: string
+          description: Email address of the user. Returned when <code>shared_type</code> is <code>user</code>.
+          example: kavitha@example.com
+        photo_url:
+          type: string
+          description: Profile photo URL of the user. Returned when <code>shared_type</code> is <code>user</code>.
+          example: https://contacts.zoho.com/file?t=user&ID=86737170&fs=thumb
+        is_portal_role:
+          type: boolean
+          description: Whether the role is a portal role. Returned when <code>shared_type</code> is <code>role</code>.
+          example: false
+    create-web-tab-request:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: Name of the web tab.
+          example: new-tab
+        url:
+          type: string
+          description: 'URL of the web page to embed. Required when you create a web tab that loads a URL. Websites that prevent their content from being loaded in another website are rejected. Maximum length: [500] characters.'
+          example: https://www.zylker.com/login
+        shared_mode:
+          type: string
+          description: 'Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.'
+          example: selected
+        shared_to:
+          type: array
+          description: Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.
+          items:
+            type: object
+            required:
+              - shared_type
+            properties:
+              shared_type:
+                type: string
+                description: 'Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.'
+                example: user
+              shared_id:
+                type: string
+                description: ID of the user or role.
+                example: '982000000567201'
+              role_name:
+                type: string
+                description: 'Name of the role. Maximum length: [200] characters.'
+                maxLength: 200
+              permission:
+                type: string
+                description: 'Permission level. Allowed Values: <code>read</code>, <code>write</code>, <code>writeonly</code> and <code>none</code>.'
+          example:
+            - shared_type: user
+              shared_id: '982000000567201'
+            - shared_type: role
+              shared_id: '982000000567301'
+        portal_webtab:
+          type: boolean
+          description: Whether this web tab should be available in the customer and vendor portals.
+          example: false
+        is_zoho_url:
+          type: boolean
+          description: Whether the URL is a Zoho URL.
+          example: false
+        is_jwt_enabled:
+          type: boolean
+          description: Whether JSON Web Token authentication is enabled for the web tab. Defaults to <code>false</code> when not passed.
+          example: true
+        jwt_secret:
+          type: string
+          description: 'Signing secret for the web tab JSON Web Token. Required when <code>is_jwt_enabled</code> is <code>true</code>. Minimum length: [32] characters. Maximum length: [500] characters.'
+          minLength: 32
+          maxLength: 500
+          example: e7c1f4a92b6d4f0c8a3e5b17d9c2046f8b1a3d5e7f9c0b2d4a6e8f1c3b5d7a90
+        jwt_validity:
+          type: integer
+          description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>. Defaults to <code>10800</code> when not passed.'
+          example: 600
+    update-web-tab-request:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: Name of the web tab.
+          example: tab-1
+        url:
+          type: string
+          description: 'URL of the web page to embed. Websites that prevent their content from being loaded in another website are rejected. Maximum length: [500] characters.'
+          example: https://www.zylker.com/login
+        shared_mode:
+          type: string
+          description: 'Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.'
+          example: selected
+        shared_to:
+          type: array
+          description: Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.
+          items:
+            type: object
+            required:
+              - shared_type
+            properties:
+              shared_type:
+                type: string
+                description: 'Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.'
+                example: user
+              shared_id:
+                type: string
+                description: ID of the user or role.
+                example: '982000000567201'
+              role_name:
+                type: string
+                description: 'Name of the role. Maximum length: [200] characters.'
+                maxLength: 200
+              permission:
+                type: string
+                description: 'Permission level. Allowed Values: <code>read</code>, <code>write</code>, <code>writeonly</code> and <code>none</code>.'
+          example:
+            - shared_type: role
+              shared_id: '982000000567301'
+            - shared_type: user
+              shared_id: '982000000567201'
+        portal_webtab:
+          type: boolean
+          description: Whether this web tab should be available in the customer and vendor portals.
+          example: false
+        is_zoho_url:
+          type: boolean
+          description: Whether the URL is a Zoho URL.
+          example: false
+        is_jwt_enabled:
+          type: boolean
+          description: Whether JSON Web Token authentication is enabled for the web tab. When not passed, JSON Web Token authentication is disabled for the web tab.
+          example: true
+        jwt_secret:
+          type: string
+          description: 'Signing secret for the web tab JSON Web Token. Pass it to set or change the secret. When not passed, the existing secret is kept. Minimum length: [32] characters. Maximum length: [500] characters.'
+          minLength: 32
+          maxLength: 500
+          example: e7c1f4a92b6d4f0c8a3e5b17d9c2046f8b1a3d5e7f9c0b2d4a6e8f1c3b5d7a90
+        jwt_validity:
+          type: integer
+          description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>. Defaults to <code>10800</code> when not passed.'
+          example: 10800
+    create-web-tab-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          readOnly: true
+          example: 0
+        message:
+          type: string
+          readOnly: true
+          example: Web Tab created.
+        tab:
+          $ref: '#/components/schemas/web-tab-response'
+    update-web-tab-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          readOnly: true
+          example: 0
+        message:
+          type: string
+          readOnly: true
+          example: Web Tab edited.
+        tab:
+          $ref: '#/components/schemas/web-tab-response'
+    get-web-tab-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          readOnly: true
+          example: 0
+        message:
+          type: string
+          readOnly: true
+          example: success
+        tab:
+          $ref: '#/components/schemas/web-tab-response'
+    list-web-tabs-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          readOnly: true
+          example: 0
+        message:
+          type: string
+          readOnly: true
+          example: success
+        tabs:
+          type: array
+          items:
+            $ref: '#/components/schemas/web-tab-list-item'
+    delete-web-tab-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          readOnly: true
+          example: 0
+        message:
+          type: string
+          readOnly: true
+          example: Web Tab deleted.
+    update-web-tab-status-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          readOnly: true
+          example: 0
+        message:
+          type: string
+          readOnly: true
+          example: Web Tab status changed successfully.
+        data:
+          $ref: '#/components/schemas/web-tab-list-item'
+    portal-web-tab:
+      type: object
+      properties:
+        tab_id:
+          type: string
+          description: Unique identifier of the web tab.
+          example: '982000000567001'
+        name:
+          type: string
+          description: Name of the web tab.
+          example: Analytics Dashboard
+        placeholder:
+          type: string
+          description: 'Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.'
+          example: tb_analytics_dashboard
+        tab_source:
+          type: string
+          description: 'Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.'
+          example: url
+        url:
+          type: string
+          description: URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.
+          example: https://www.zylker.com/login
+        shared_mode:
+          type: string
+          description: Sharing mode of the web tab. Always <code>portal_users</code> in this list.
+          example: portal_users
+        portal_webtab:
+          type: boolean
+          description: Whether this web tab is available in the customer and vendor portals.
+          example: true
+        is_active:
+          type: boolean
+          description: Whether the web tab is active.
+          example: true
+        is_zoho_url:
+          type: boolean
+          description: Whether the URL is a Zoho URL.
+          example: false
+        is_from_plugin:
+          type: boolean
+          description: Whether the web tab was installed from a plugin.
+          example: false
+        is_jwt_enabled:
+          type: boolean
+          description: Whether JSON Web Token authentication is enabled for the web tab.
+          example: true
+        jwt_validity:
+          type: integer
+          description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.'
+          example: 10800
+        updated_time:
+          type: string
+          description: Date when the web tab was last updated.
+          example: 15/10/2026
+        embed_app_id:
+          type: string
+          description: Identifier of the embedded application. Returned when <code>tab_source</code> is <code>widget</code>.
+          example: '982000000567101'
+        embed_app_name:
+          type: string
+          description: Name of the embedded application. Returned when <code>tab_source</code> is <code>widget</code>.
+          example: Analytics Widget
+        resource_id:
+          type: string
+          description: Widget identifier used as the web tab link. Returned when <code>tab_source</code> is <code>widget</code>.
+          example: '982000000567102'
+    list-portal-web-tabs-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          readOnly: true
+          example: 0
+        message:
+          type: string
+          readOnly: true
+          example: success
+        tabs:
+          type: array
+          description: Portal web tabs configured for the organization.
+          items:
+            $ref: '#/components/schemas/portal-web-tab'
+    debug-web-tab-jwt-request:
+      type: object
+      required:
+        - jwt_token
+      properties:
+        jwt_token:
+          type: string
+          description: 'JSON Web Token to verify. Allowed characters are letters, numbers, and <code>_</code>, <code>-</code>, <code>.</code>, <code>=</code>. Maximum length: [4096] characters.'
+          maxLength: 4096
+          example: eyJhbGciOiJIUzI1NiJ9.eyJ0YWJfaWQiOiI5ODIwMDAwMDA1NjcwMDEifQ.example-signature
+    web-tab-jwt-payload:
+      type: object
+      properties:
+        iat:
+          type: integer
+          description: Time at which the token was issued, as a Unix timestamp in seconds.
+          example: 1795606558
+        exp:
+          type: integer
+          description: Time at which the token expires, as a Unix timestamp in seconds.
+          example: 1795607158
+        organization_id:
+          type: string
+          description: Organization identifier stored in the token.
+          example: '10234695'
+        user_id:
+          type: string
+          description: User or contact person identifier stored in the token.
+          example: '982000000567301'
+        customer_id:
+          type: string
+          description: Customer or vendor identifier stored in the token. Present for a client portal session. For a vendor portal session, this is the vendor ID.
+          example: '982000000567302'
+        token_type:
+          type: string
+          description: 'Type of token. Allowed Value: <code>access</code>.'
+          example: access
+        tab_id:
+          type: string
+          description: Unique identifier of the web tab stored in the token.
+          example: '982000000567001'
+    web-tab-jwt-debug-result:
+      type: object
+      properties:
+        is_signature_valid:
+          type: boolean
+          description: Whether the token signature matches the web tab signing secret.
+          example: true
+        is_token_expired:
+          type: boolean
+          description: Whether the token expiration time is in the past.
+          example: false
+        expires_at:
+          type: string
+          description: Formatted expiration time of the token. Empty when the token has no expiration time or cannot be decoded.
+          example: 25/11/2026 05:15 PM
+        payload:
+          $ref: '#/components/schemas/web-tab-jwt-payload'
+    debug-web-tab-jwt-response:
+      type: object
+      properties:
+        code:
+          type: integer
+          readOnly: true
+          example: 0
+        message:
+          type: string
+          readOnly: true
+          description: Result message. A failure message is returned when the token is missing, invalid, or JSON Web Token authentication is not enabled.
+          example: success
+        data:
+          $ref: '#/components/schemas/web-tab-jwt-debug-result'
   parameters:
     organization_id:
       name: organization_id

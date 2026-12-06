@@ -2453,6 +2453,21 @@ export type GstTreatment = string;
 export type GstNo = string;
 
 /**
+ * GSTIN or URP of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 15 characters.
+ */
+export type ShippingGstNo = string;
+
+/**
+ * Trader name of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 100 characters.
+ */
+export type ShippingTraderName = string;
+
+/**
+ * Legal name of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 100 characters.
+ */
+export type ShippingLegalName = string;
+
+/**
  * Tax Registration Number (TRN) of the vendor.
  */
 export type TaxRegNo = string;
@@ -2925,6 +2940,9 @@ export type Bill = {
     place_of_supply?: PlaceOfSupply;
     permit_number?: PermitNumber;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     gst_treatment?: GstTreatment;
     tax_treatment?: TaxTreatment;
     tax_reg_no?: TaxRegNo;
@@ -2981,6 +2999,14 @@ export type Bill = {
     reverse_charge_vat_total?: ReverseChargeVatTotal;
     balance?: Balance;
     billing_address?: BillingAddress;
+    shipping_address_id?: ShippingAddressId;
+    shipping_address?: ShippingAddress;
+    attention?: DeliveryAttention;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    delivery_customer_name?: DeliveryCustomerName;
+    delivery_address?: DeliveryAddress;
     payments?: Payments;
     vendor_credits?: VendorCredits;
     created_time?: CreatedTime;
@@ -3089,6 +3115,9 @@ export type CreateABillRequest = {
     tax_treatment?: TaxTreatment;
     is_reverse_charge_applied?: IsReverseChargeApplied;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     tax_reg_no?: TaxRegNo;
     registration_details?: RegistrationDetails;
     pricebook_id?: PricebookId;
@@ -3160,6 +3189,11 @@ export type CreateABillRequest = {
     notes?: Notes;
     terms?: Terms;
     approvers?: Approvers;
+    shipping_address_id?: ShippingAddressId;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    attention?: DeliveryAttention;
 };
 
 export type CreateABillResponse = {
@@ -3219,6 +3253,9 @@ export type UpdateABillRequest = {
     tax_treatment?: TaxTreatment;
     is_reverse_charge_applied?: IsReverseChargeApplied;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     tax_reg_no?: TaxRegNo;
     registration_details?: RegistrationDetails;
     pricebook_id?: PricebookId;
@@ -3284,6 +3321,11 @@ export type UpdateABillRequest = {
     notes?: Notes;
     terms?: Terms;
     approvers?: Approvers;
+    shipping_address_id?: ShippingAddressId;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    attention?: DeliveryAttention;
 };
 
 export type UpdateABillResponse = {
@@ -3443,6 +3485,172 @@ export type EinvoiceStatus = string;
  * Indicates whether the vendor supports receiving bills over the E-Invoicing network.
  */
 export type IsPeppolSupported = boolean;
+
+/**
+ * Unique identifier of the shipping address of the bill.
+ */
+export type ShippingAddressId = string;
+
+/**
+ * Shipping address of the bill.
+ */
+export type ShippingAddress = {
+    /**
+     * Company name at the shipping address.
+     */
+    company_name?: string;
+    /**
+     * Address line 1 of the shipping address.
+     */
+    address?: string;
+    /**
+     * Address line 2 of the shipping address.
+     */
+    street2?: string;
+    /**
+     * City of the shipping address.
+     */
+    city?: string;
+    /**
+     * State or province of the shipping address.
+     */
+    state?: string;
+    /**
+     * ZIP or postal code of the shipping address.
+     */
+    zip?: string;
+    /**
+     * Country of the shipping address.
+     */
+    country?: string;
+    /**
+     * Fax number of the shipping address.
+     */
+    fax?: string;
+    /**
+     * Phone number of the shipping address.
+     */
+    phone?: string;
+    /**
+     * Attention person at the shipping address.
+     */
+    attention?: string;
+};
+
+/**
+ * Attention person at the Deliver To address of the bill. Maximum length: 100 characters.
+ */
+export type DeliveryAttention = string;
+
+/**
+ * Unique identifier of the organization, warehouse or location address used as the Deliver To address of the bill.
+ */
+export type DeliveryOrgAddressId = string;
+
+/**
+ * Unique identifier of the customer whose address is used as the Deliver To address of the bill.
+ */
+export type DeliveryCustomerId = string;
+
+/**
+ * Unique identifier of the customer address used as the Deliver To address of the bill. Use it along with <code>delivery_customer_id</code>.
+ */
+export type DeliveryCustomerAddressId = string;
+
+/**
+ * Name of the customer whose address is used as the Deliver To address of the bill.
+ */
+export type DeliveryCustomerName = string;
+
+/**
+ * Deliver To address of the bill.
+ */
+export type DeliveryAddress = {
+    /**
+     * Unique identifier of the Deliver To address.
+     */
+    address_id?: string;
+    /**
+     * Address line 1 of the Deliver To address.
+     */
+    address?: string;
+    /**
+     * Address line 2 of the Deliver To address.
+     */
+    street2?: string;
+    /**
+     * City of the Deliver To address.
+     */
+    city?: string;
+    /**
+     * State or province of the Deliver To address.
+     */
+    state?: string;
+    /**
+     * Country of the Deliver To address.
+     */
+    country?: string;
+    /**
+     * ZIP or postal code of the Deliver To address.
+     */
+    zip?: string;
+    /**
+     * Phone number of the Deliver To address.
+     */
+    phone?: string;
+    /**
+     * Attention person at the Deliver To address.
+     */
+    attention?: string;
+};
+
+export type UpdateShippingAddressRequest = {
+    /**
+     * Company name at the shipping address.
+     */
+    company_name?: string;
+    /**
+     * Address line 1 of the shipping address. Maximum length: 500 characters.
+     */
+    address?: string;
+    /**
+     * Address line 2 of the shipping address. Maximum length: 255 characters.
+     */
+    street2?: string;
+    /**
+     * City of the shipping address. Maximum length: 50 characters.
+     */
+    city?: string;
+    /**
+     * State or province of the shipping address. Maximum length: 50 characters.
+     */
+    state?: string;
+    /**
+     * ZIP or postal code of the shipping address. Maximum length: 50 characters.
+     */
+    zip?: string;
+    /**
+     * Country of the shipping address. Maximum length: 50 characters.
+     */
+    country?: string;
+    /**
+     * Fax number of the shipping address. Maximum length: 50 characters.
+     */
+    fax?: string;
+    /**
+     * Phone number of the shipping address. Maximum length: 50 characters.
+     */
+    phone?: string;
+    /**
+     * Attention person at the shipping address. Maximum length: 100 characters.
+     */
+    attention?: string;
+};
+
+export type UpdateShippingAddressResponse = {
+    readonly code?: number;
+    readonly message?: string;
+};
 
 export type CategoryResponse = {
     category_id?: CategoryId;
@@ -4173,6 +4381,7 @@ export type ContactResponse = {
     tax_exemption_certificate_number?: TaxExemptionCertificateNumber;
     tax_regime?: TaxRegime;
     legal_name?: LegalName;
+    trader_name?: TraderName;
     is_tds_registered?: IsTdsRegistered;
     gst_treatment?: GstTreatment;
     is_linked_with_zohocrm?: IsLinkedWithZohocrm;
@@ -4583,29 +4792,11 @@ export type OpeningBalances = Array<{
 export type StateCode = string;
 
 /**
- * Shipping address information for the contact.
- */
-export type ShippingAddress = {
-    attention?: Attention;
-    address?: Address;
-    street2?: Street2;
-    state_code?: StateCode;
-    city?: City;
-    state?: State;
-    zip?: Zip;
-    country?: Country;
-    fax?: Fax;
-    /**
-     * The contact phone number associated with the address. Max-length [50]
-     */
-    phone?: string;
-};
-
-/**
  * Additional address information for the contact.
  */
 export type AddressInfo = {
     address_id?: AddressId;
+    company_name?: AddressCompanyName;
     attention?: Attention;
     address?: Address;
     street2?: Street2;
@@ -4618,6 +4809,7 @@ export type AddressInfo = {
      * The contact phone number associated with the address. Max-length [50]
      */
     phone?: string;
+    tax_info_id?: AddressTaxInfoId;
 };
 
 export type DefaultTemplates = {
@@ -4718,6 +4910,7 @@ export type CreateAContactRequest = {
     tax_treatment?: TaxTreatment;
     tax_regime?: TaxRegime;
     legal_name?: LegalName;
+    trader_name?: TraderName;
     registration_details?: RegistrationDetails;
     place_of_supply?: PlaceOfSupply;
     is_tds_registered?: IsTdsRegistered;
@@ -4831,6 +5024,7 @@ export type UpdateAContactRequest = {
     tax_exemption_certificate_number?: TaxExemptionCertificateNumber;
     tax_regime?: TaxRegime;
     legal_name?: LegalName;
+    trader_name?: TraderName;
     registration_details?: RegistrationDetails;
     place_of_supply?: PlaceOfSupply;
     is_tds_registered?: IsTdsRegistered;
@@ -4880,6 +5074,7 @@ export type UpdateAContactResponse = {
         tax_treatment?: TaxTreatment;
         tax_regime?: TaxRegime;
         legal_name?: LegalName;
+        trader_name?: TraderName;
         is_tds_registered?: IsTdsRegistered;
         vat_treatment?: VatTreatment;
         gst_treatment?: GstTreatment;
@@ -4956,6 +5151,7 @@ export type GetContactResponse = {
         tax_treatment?: TaxTreatment;
         tax_regime?: TaxRegime;
         legal_name?: LegalName;
+        trader_name?: TraderName;
         is_tds_registered?: IsTdsRegistered;
         vat_treatment?: VatTreatment;
         gst_treatment?: GstTreatment;
@@ -5113,6 +5309,7 @@ export type GetContactAddressesResponse = {
 };
 
 export type AddAdditionalAddressRequest = {
+    company_name?: AddressCompanyName;
     attention?: Attention;
     address?: Address;
     street2?: Street2;
@@ -5125,6 +5322,7 @@ export type AddAdditionalAddressRequest = {
      * The contact phone number associated with the address. Max-length [50]
      */
     phone?: string;
+    tax_info_id?: AddressTaxInfoId;
 };
 
 export type AddAdditionalAddressResponse = {
@@ -5134,6 +5332,7 @@ export type AddAdditionalAddressResponse = {
 };
 
 export type EditAdditionalAddressRequest = {
+    company_name?: AddressCompanyName;
     attention?: Attention;
     address?: Address;
     street2?: Street2;
@@ -5146,6 +5345,7 @@ export type EditAdditionalAddressRequest = {
      * The contact phone number associated with the address. Max-length [50]
      */
     phone?: string;
+    tax_info_id?: AddressTaxInfoId;
     /**
      * Address id of the address. Note: This value is a set of numeric characters.
      */
@@ -5791,6 +5991,21 @@ export type ContactCommentRequest = {
     description?: string;
 };
 
+/**
+ * Trade name of the contact. Maximum length: 100 characters.
+ */
+export type TraderName = string;
+
+/**
+ * Name of the company at the address. Applicable only for vendors. Maximum length: 100 characters.
+ */
+export type AddressCompanyName = string;
+
+/**
+ * Unique identifier of the tax information linked to the address.
+ */
+export type AddressTaxInfoId = string;
+
 export type CreditnoteResponse = {
     creditnote_id?: CreditnoteId;
     creditnote_number?: CreditnoteNumber;
@@ -5872,21 +6087,6 @@ export type CreditnoteResponse = {
     notes?: Notes;
     terms?: Terms;
 };
-
-/**
- * GSTIN of the shipping party, when it differs from the billed customer. Used for e-Way Bill and e-Invoice compliance. Max-length [15].
- */
-export type ShippingGstNo = string;
-
-/**
- * Trade name of the shipping party, when it differs from the billed customer. Used for e-Way Bill and e-Invoice compliance. Max-length [100].
- */
-export type ShippingTraderName = string;
-
-/**
- * Legal name of the shipping party, when it differs from the billed customer. Used for e-Invoice compliance. Max-length [100].
- */
-export type ShippingLegalName = string;
 
 /**
  * Choose CFDI Usage.</br>Allowed values: <code>acquisition_of_merchandise</code>, <code>return_discount_bonus</code>, <code>general_expense</code>, <code>buildings</code>, <code>furniture_office_equipment</code>, <code>transport_equipment</code>, <code>computer_equipmentdye_molds_tools</code>, <code>telephone_communication</code>, <code>satellite_communication</code>, <code>other_machinery_equipment</code>, <code>hospital_expense</code>, <code>medical_expense_disability</code>, <code>funeral_expense</code>, <code>donation</code>, <code>interest_mortage_loans</code>, <code>contribution_sar</code>, <code>medical_expense_insurance_pormium</code>, <code>school_transportation_expense</code>, <code>deposit_saving_account</code>, <code>payment_educational_service</code>, <code>no_tax_effect</code>, <code>payment</code>, <code>payroll</code>.
@@ -6600,38 +6800,6 @@ export type EmailHistoryResponse = {
         subject?: Subject;
         date?: Date;
     }>;
-};
-
-export type UpdateShippingAddressRequest = {
-    /**
-     * Billing address for the invoice
-     */
-    address?: string;
-    /**
-     * City of the customer's billing address.
-     */
-    city?: string;
-    /**
-     * State of the customer's billing address.
-     */
-    state?: string;
-    /**
-     * Zip code of the customer's billing address.
-     */
-    zip?: string;
-    /**
-     * Country of the customer's billing address.
-     */
-    country?: string;
-    /**
-     * Customer's fax number.
-     */
-    fax?: string;
-};
-
-export type UpdateShippingAddressResponse = {
-    readonly code?: number;
-    readonly message?: string;
 };
 
 export type ListCreditNoteTemplateResponse = {
@@ -11145,11 +11313,6 @@ export type AdditionalField1 = string;
  * Unique identifier of the billing address to be used for this invoice. Use the `billing_address_id` returned by the Addresses API for the same customer and organization. This address appears on the invoice document and is used for billing purposes. If omitted, the customer's default billing address will be used. Note: This value is a set of numeric characters.
  */
 export type BillingAddressId = string;
-
-/**
- * Unique identifier of the shipping address to be used for this invoice. Use the `shipping_address_id` returned by the Addresses API for the same customer and organization. This address appears on the invoice document and is used for delivery purposes. If omitted, the customer's default shipping address will be used. Note: This value is a set of numeric characters.
- */
-export type ShippingAddressId = string;
 
 /**
  * Boolean flag that enables automated sales tax calculation for the invoice or line item. Set to <code>true</code> together with <code>tax_selection_mode</code> as <code>automated</code> on create or update. For manual tax, omit this field or set <code>tax_selection_mode</code> to <code>manual</code>. When this field and <code>tax_selection_mode</code> are both omitted on API create, the invoice defaults to manual tax mode.
@@ -15745,16 +15908,6 @@ export type ShipVia = string;
 export type DeliveryDate = string;
 
 /**
- * Unique identifier of the organization address where the goods or services from this purchase order should be delivered. This field specifies the delivery location within your organization, such as a warehouse, office, or branch location. The address details are retrieved from your organization's address book and displayed on the purchase order for vendor reference. Note: This value is a set of numeric characters.
- */
-export type DeliveryOrgAddressId = string;
-
-/**
- * Unique identifier of the customer for whom the goods or services in this purchase order are being procured. This field is used when the purchase order is created on behalf of a customer, such as in drop-shipping scenarios or when procuring items for specific customer projects. The customer information may be displayed on the purchase order for vendor reference. Note: This value is a set of numeric characters.
- */
-export type DeliveryCustomerId = string;
-
-/**
  * ID of organization address. Note: This value is a set of numeric characters.
  */
 export type OrganizationAddressId = string;
@@ -15819,28 +15972,14 @@ export type CcMailsList = Array<string>;
 
 export type IsOneOffAddress = boolean;
 
-export type DeliveryAddress = {
-    zip?: Zip;
-    is_verifiable?: IsVerifiable;
-    state?: State;
-    address1?: Address1;
-    address2?: Address2;
-    is_valid?: IsValid;
-    city?: City;
-    country?: Country;
-    address?: Address;
-    email?: Email;
-    is_primary?: IsPrimary;
-    organization_address_id?: OrganizationAddressId;
-    phone?: Phone;
-    is_verified?: IsVerified;
-};
-
 export type Purchaseorder = {
     purchaseorder_id?: PurchaseorderId;
     documents?: Documents;
     vat_treatment?: VatTreatment;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     gst_treatment?: GstTreatment;
     tax_treatment?: TaxTreatment;
     is_pre_gst?: IsPreGst;
@@ -15920,6 +16059,9 @@ export type CreateAPurchaseOrderRequest = {
     gst_treatment?: GstTreatment;
     tax_treatment?: TaxTreatment;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     source_of_supply?: SourceOfSupply;
     destination_of_supply?: DestinationOfSupply;
     place_of_supply?: PlaceOfSupply;
@@ -16024,6 +16166,9 @@ export type UpdateAPurchaseOrderRequest = {
     gst_treatment?: GstTreatment;
     tax_treatment?: TaxTreatment;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     source_of_supply?: SourceOfSupply;
     destination_of_supply?: DestinationOfSupply;
     place_of_supply?: PlaceOfSupply;
@@ -16988,6 +17133,9 @@ export type RecurringBill = {
     destination_of_supply?: DestinationOfSupply;
     gst_treatment?: GstTreatment;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     tax_treatment?: TaxTreatment;
     vat_treatment?: VatTreatment;
     vat_reg_no?: VatRegNo;
@@ -17017,6 +17165,14 @@ export type RecurringBill = {
     discount_account_id?: DiscountAccountId;
     is_discount_before_tax?: IsDiscountBeforeTax;
     tags?: TagsResponse;
+    shipping_address_id?: ShippingAddressId;
+    shipping_address?: ShippingAddress;
+    attention?: DeliveryAttention;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    delivery_customer_name?: DeliveryCustomerName;
+    delivery_address?: DeliveryAddress;
 };
 
 export type CreateARecurringBillRequest = {
@@ -17030,6 +17186,9 @@ export type CreateARecurringBillRequest = {
     destination_of_supply?: DestinationOfSupply;
     gst_treatment?: GstTreatment;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     tax_treatment?: TaxTreatment;
     vat_treatment?: VatTreatment;
     vat_reg_no?: VatRegNo;
@@ -17095,6 +17254,11 @@ export type CreateARecurringBillRequest = {
      */
     recurrence_frequency: string;
     tags?: Tags;
+    shipping_address_id?: ShippingAddressId;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    attention?: DeliveryAttention;
 };
 
 export type CreateARecurringBillResponse = {
@@ -17122,6 +17286,9 @@ export type UpdateARecurringBillRequest = {
     destination_of_supply?: DestinationOfSupply;
     gst_treatment?: GstTreatment;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     tax_treatment?: TaxTreatment;
     vat_treatment?: VatTreatment;
     vat_reg_no?: VatRegNo;
@@ -17188,6 +17355,11 @@ export type UpdateARecurringBillRequest = {
      */
     recurrence_frequency: string;
     tags?: Tags;
+    shipping_address_id?: ShippingAddressId;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    attention?: DeliveryAttention;
 };
 
 export type UpdateARecurringBillResponse = {
@@ -22940,6 +23112,9 @@ export type VendorCreditResponse = {
     destination_of_supply?: DestinationOfSupply;
     place_of_supply?: PlaceOfSupply;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     gst_treatment?: GstTreatment;
     tax_treatment?: TaxTreatment;
     pricebook_id?: PricebookId;
@@ -23026,6 +23201,14 @@ export type VendorCreditResponse = {
     bills_credited?: BillsCredited;
     created_time?: CreatedTime;
     last_modified_time?: LastModifiedTime;
+    shipping_address_id?: ShippingAddressId;
+    shipping_address?: ShippingAddress;
+    attention?: DeliveryAttention;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    delivery_customer_name?: DeliveryCustomerName;
+    delivery_address?: DeliveryAddress;
 };
 
 export type ApplyToBills = {
@@ -23135,6 +23318,9 @@ export type CreateAVendorCreditRequest = {
     gst_treatment?: GstTreatment;
     tax_treatment?: TaxTreatment;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     source_of_supply?: SourceOfSupply;
     destination_of_supply?: DestinationOfSupply;
     place_of_supply?: PlaceOfSupply;
@@ -23150,6 +23336,11 @@ export type CreateAVendorCreditRequest = {
     documents?: Documents;
     custom_fields?: CustomFields;
     tags?: Tags;
+    shipping_address_id?: ShippingAddressId;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    attention?: DeliveryAttention;
 };
 
 export type CreateAVendorCreditResponse = {
@@ -23192,6 +23383,9 @@ export type UpdateVendorCreditRequest = {
     gst_treatment?: GstTreatment;
     tax_treatment?: TaxTreatment;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     source_of_supply?: SourceOfSupply;
     destination_of_supply?: DestinationOfSupply;
     place_of_supply?: PlaceOfSupply;
@@ -23207,6 +23401,11 @@ export type UpdateVendorCreditRequest = {
     documents?: Documents;
     custom_fields?: CustomFields;
     tags?: Tags;
+    shipping_address_id?: ShippingAddressId;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    attention?: DeliveryAttention;
 };
 
 export type UpdateVendorCreditResponse = {
@@ -23220,6 +23419,9 @@ export type UpdateVendorCreditResponse = {
         destination_of_supply?: DestinationOfSupply;
         place_of_supply?: PlaceOfSupply;
         gst_no?: GstNo;
+        shipping_gst_no?: ShippingGstNo;
+        shipping_trader_name?: ShippingTraderName;
+        shipping_legal_name?: ShippingLegalName;
         gst_treatment?: GstTreatment;
         tax_treatment?: TaxTreatment;
         pricebook_id?: PricebookId;
@@ -23316,6 +23518,14 @@ export type UpdateVendorCreditResponse = {
         created_time?: CreatedTime;
         last_modified_time?: LastModifiedTime;
         tags?: TagsResponse;
+        shipping_address_id?: ShippingAddressId;
+        shipping_address?: ShippingAddress;
+        attention?: DeliveryAttention;
+        delivery_org_address_id?: DeliveryOrgAddressId;
+        delivery_customer_id?: DeliveryCustomerId;
+        delivery_customer_address_id?: DeliveryCustomerAddressId;
+        delivery_customer_name?: DeliveryCustomerName;
+        delivery_address?: DeliveryAddress;
     };
 };
 
@@ -23332,6 +23542,9 @@ export type GetVendorCreditResponse = {
         destination_of_supply?: DestinationOfSupply;
         place_of_supply?: PlaceOfSupply;
         gst_no?: GstNo;
+        shipping_gst_no?: ShippingGstNo;
+        shipping_trader_name?: ShippingTraderName;
+        shipping_legal_name?: ShippingLegalName;
         gst_treatment?: GstTreatment;
         tax_treatment?: TaxTreatment;
         pricebook_id?: PricebookId;
@@ -23415,6 +23628,14 @@ export type GetVendorCreditResponse = {
         bills_credited?: BillsCredited;
         created_time?: CreatedTime;
         last_modified_time?: LastModifiedTime;
+        shipping_address_id?: ShippingAddressId;
+        shipping_address?: ShippingAddress;
+        attention?: DeliveryAttention;
+        delivery_org_address_id?: DeliveryOrgAddressId;
+        delivery_customer_id?: DeliveryCustomerId;
+        delivery_customer_address_id?: DeliveryCustomerAddressId;
+        delivery_customer_name?: DeliveryCustomerName;
+        delivery_address?: DeliveryAddress;
     };
 };
 
@@ -24072,6 +24293,456 @@ export type GetVendorPaymentEmailContentResponse = {
     error_list?: Array<string>;
 };
 
+export type WebTabResponse = {
+    /**
+     * Unique identifier of the web tab.
+     */
+    tab_id?: string;
+    /**
+     * Name of the web tab.
+     */
+    name?: string;
+    /**
+     * Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.
+     */
+    placeholder?: string;
+    /**
+     * Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.
+     */
+    tab_source?: string;
+    /**
+     * URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.
+     */
+    url?: string;
+    /**
+     * Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.
+     */
+    shared_mode?: string;
+    /**
+     * Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.
+     */
+    shared_to?: Array<WebTabSharedToResponse>;
+    /**
+     * Whether this web tab is available in the customer and vendor portals.
+     */
+    portal_webtab?: boolean;
+    /**
+     * Whether the URL is a Zoho URL.
+     */
+    is_zoho_url?: boolean;
+    /**
+     * Whether the web tab is active.
+     */
+    is_active?: boolean;
+    /**
+     * Whether the web tab was installed from a plugin.
+     */
+    is_from_plugin?: boolean;
+    /**
+     * Whether JSON Web Token authentication is enabled for the web tab.
+     */
+    is_jwt_enabled?: boolean;
+    /**
+     * Masked signing secret of the web tab JSON Web Token. Only the last four characters are visible. Returned in single web tab responses only, not in the list response.
+     */
+    jwt_secret?: string;
+    /**
+     * Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.
+     */
+    jwt_validity?: number;
+    /**
+     * Date when the web tab was last updated.
+     */
+    updated_time?: string;
+};
+
+/**
+ * Web tab object returned in list and status change responses. jwt_secret is not included in these responses. shared_to is included only when shared_mode is selected.
+ */
+export type WebTabListItem = {
+    /**
+     * Unique identifier of the web tab.
+     */
+    tab_id?: string;
+    /**
+     * Name of the web tab.
+     */
+    name?: string;
+    /**
+     * Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.
+     */
+    placeholder?: string;
+    /**
+     * Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.
+     */
+    tab_source?: string;
+    /**
+     * URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.
+     */
+    url?: string;
+    /**
+     * Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.
+     */
+    shared_mode?: string;
+    /**
+     * Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.
+     */
+    shared_to?: Array<WebTabSharedToResponse>;
+    /**
+     * Whether this web tab is available in the customer and vendor portals.
+     */
+    portal_webtab?: boolean;
+    /**
+     * Whether the URL is a Zoho URL.
+     */
+    is_zoho_url?: boolean;
+    /**
+     * Whether the web tab is active.
+     */
+    is_active?: boolean;
+    /**
+     * Whether the web tab was installed from a plugin.
+     */
+    is_from_plugin?: boolean;
+    /**
+     * Whether JSON Web Token authentication is enabled for the web tab.
+     */
+    is_jwt_enabled?: boolean;
+    /**
+     * Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.
+     */
+    jwt_validity?: number;
+    /**
+     * Date when the web tab was last updated.
+     */
+    updated_time?: string;
+};
+
+export type WebTabSharedToResponse = {
+    /**
+     * Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.
+     */
+    shared_type: string;
+    /**
+     * Display value of the sharing type. For example, <code>Users</code> or <code>Roles</code>.
+     */
+    shared_type_formatted?: string;
+    /**
+     * Unique identifier of the user or role.
+     */
+    shared_id?: string;
+    /**
+     * Name of the user or role.
+     */
+    display_name?: string;
+    /**
+     * Permission level of the user or role.
+     */
+    permission?: string;
+    /**
+     * Role of the user. Returned when <code>shared_type</code> is <code>user</code>.
+     */
+    role_name?: string;
+    /**
+     * Email address of the user. Returned when <code>shared_type</code> is <code>user</code>.
+     */
+    email_id?: string;
+    /**
+     * Profile photo URL of the user. Returned when <code>shared_type</code> is <code>user</code>.
+     */
+    photo_url?: string;
+    /**
+     * Whether the role is a portal role. Returned when <code>shared_type</code> is <code>role</code>.
+     */
+    is_portal_role?: boolean;
+};
+
+export type CreateWebTabRequest = {
+    /**
+     * Name of the web tab.
+     */
+    name: string;
+    /**
+     * URL of the web page to embed. Required when you create a web tab that loads a URL. Websites that prevent their content from being loaded in another website are rejected. Maximum length: [500] characters.
+     */
+    url?: string;
+    /**
+     * Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.
+     */
+    shared_mode?: string;
+    /**
+     * Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.
+     */
+    shared_to?: Array<{
+        /**
+         * Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.
+         */
+        shared_type: string;
+        /**
+         * ID of the user or role.
+         */
+        shared_id?: string;
+        /**
+         * Name of the role. Maximum length: [200] characters.
+         */
+        role_name?: string;
+        /**
+         * Permission level. Allowed Values: <code>read</code>, <code>write</code>, <code>writeonly</code> and <code>none</code>.
+         */
+        permission?: string;
+    }>;
+    /**
+     * Whether this web tab should be available in the customer and vendor portals.
+     */
+    portal_webtab?: boolean;
+    /**
+     * Whether the URL is a Zoho URL.
+     */
+    is_zoho_url?: boolean;
+    /**
+     * Whether JSON Web Token authentication is enabled for the web tab. Defaults to <code>false</code> when not passed.
+     */
+    is_jwt_enabled?: boolean;
+    /**
+     * Signing secret for the web tab JSON Web Token. Required when <code>is_jwt_enabled</code> is <code>true</code>. Minimum length: [32] characters. Maximum length: [500] characters.
+     */
+    jwt_secret?: string;
+    /**
+     * Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>. Defaults to <code>10800</code> when not passed.
+     */
+    jwt_validity?: number;
+};
+
+export type UpdateWebTabRequest = {
+    /**
+     * Name of the web tab.
+     */
+    name: string;
+    /**
+     * URL of the web page to embed. Websites that prevent their content from being loaded in another website are rejected. Maximum length: [500] characters.
+     */
+    url?: string;
+    /**
+     * Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.
+     */
+    shared_mode?: string;
+    /**
+     * Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.
+     */
+    shared_to?: Array<{
+        /**
+         * Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.
+         */
+        shared_type: string;
+        /**
+         * ID of the user or role.
+         */
+        shared_id?: string;
+        /**
+         * Name of the role. Maximum length: [200] characters.
+         */
+        role_name?: string;
+        /**
+         * Permission level. Allowed Values: <code>read</code>, <code>write</code>, <code>writeonly</code> and <code>none</code>.
+         */
+        permission?: string;
+    }>;
+    /**
+     * Whether this web tab should be available in the customer and vendor portals.
+     */
+    portal_webtab?: boolean;
+    /**
+     * Whether the URL is a Zoho URL.
+     */
+    is_zoho_url?: boolean;
+    /**
+     * Whether JSON Web Token authentication is enabled for the web tab. When not passed, JSON Web Token authentication is disabled for the web tab.
+     */
+    is_jwt_enabled?: boolean;
+    /**
+     * Signing secret for the web tab JSON Web Token. Pass it to set or change the secret. When not passed, the existing secret is kept. Minimum length: [32] characters. Maximum length: [500] characters.
+     */
+    jwt_secret?: string;
+    /**
+     * Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>. Defaults to <code>10800</code> when not passed.
+     */
+    jwt_validity?: number;
+};
+
+export type CreateWebTabResponse = {
+    readonly code?: number;
+    readonly message?: string;
+    tab?: WebTabResponse;
+};
+
+export type UpdateWebTabResponse = {
+    readonly code?: number;
+    readonly message?: string;
+    tab?: WebTabResponse;
+};
+
+export type GetWebTabResponse = {
+    readonly code?: number;
+    readonly message?: string;
+    tab?: WebTabResponse;
+};
+
+export type ListWebTabsResponse = {
+    readonly code?: number;
+    readonly message?: string;
+    tabs?: Array<WebTabListItem>;
+};
+
+export type DeleteWebTabResponse = {
+    readonly code?: number;
+    readonly message?: string;
+};
+
+export type UpdateWebTabStatusResponse = {
+    readonly code?: number;
+    readonly message?: string;
+    data?: WebTabListItem;
+};
+
+export type PortalWebTab = {
+    /**
+     * Unique identifier of the web tab.
+     */
+    tab_id?: string;
+    /**
+     * Name of the web tab.
+     */
+    name?: string;
+    /**
+     * Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.
+     */
+    placeholder?: string;
+    /**
+     * Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.
+     */
+    tab_source?: string;
+    /**
+     * URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.
+     */
+    url?: string;
+    /**
+     * Sharing mode of the web tab. Always <code>portal_users</code> in this list.
+     */
+    shared_mode?: string;
+    /**
+     * Whether this web tab is available in the customer and vendor portals.
+     */
+    portal_webtab?: boolean;
+    /**
+     * Whether the web tab is active.
+     */
+    is_active?: boolean;
+    /**
+     * Whether the URL is a Zoho URL.
+     */
+    is_zoho_url?: boolean;
+    /**
+     * Whether the web tab was installed from a plugin.
+     */
+    is_from_plugin?: boolean;
+    /**
+     * Whether JSON Web Token authentication is enabled for the web tab.
+     */
+    is_jwt_enabled?: boolean;
+    /**
+     * Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.
+     */
+    jwt_validity?: number;
+    /**
+     * Date when the web tab was last updated.
+     */
+    updated_time?: string;
+    /**
+     * Identifier of the embedded application. Returned when <code>tab_source</code> is <code>widget</code>.
+     */
+    embed_app_id?: string;
+    /**
+     * Name of the embedded application. Returned when <code>tab_source</code> is <code>widget</code>.
+     */
+    embed_app_name?: string;
+    /**
+     * Widget identifier used as the web tab link. Returned when <code>tab_source</code> is <code>widget</code>.
+     */
+    resource_id?: string;
+};
+
+export type ListPortalWebTabsResponse = {
+    readonly code?: number;
+    readonly message?: string;
+    /**
+     * Portal web tabs configured for the organization.
+     */
+    tabs?: Array<PortalWebTab>;
+};
+
+export type DebugWebTabJwtRequest = {
+    /**
+     * JSON Web Token to verify. Allowed characters are letters, numbers, and <code>_</code>, <code>-</code>, <code>.</code>, <code>=</code>. Maximum length: [4096] characters.
+     */
+    jwt_token: string;
+};
+
+export type WebTabJwtPayload = {
+    /**
+     * Time at which the token was issued, as a Unix timestamp in seconds.
+     */
+    iat?: number;
+    /**
+     * Time at which the token expires, as a Unix timestamp in seconds.
+     */
+    exp?: number;
+    /**
+     * Organization identifier stored in the token.
+     */
+    organization_id?: string;
+    /**
+     * User or contact person identifier stored in the token.
+     */
+    user_id?: string;
+    /**
+     * Customer or vendor identifier stored in the token. Present for a client portal session. For a vendor portal session, this is the vendor ID.
+     */
+    customer_id?: string;
+    /**
+     * Type of token. Allowed Value: <code>access</code>.
+     */
+    token_type?: string;
+    /**
+     * Unique identifier of the web tab stored in the token.
+     */
+    tab_id?: string;
+};
+
+export type WebTabJwtDebugResult = {
+    /**
+     * Whether the token signature matches the web tab signing secret.
+     */
+    is_signature_valid?: boolean;
+    /**
+     * Whether the token expiration time is in the past.
+     */
+    is_token_expired?: boolean;
+    /**
+     * Formatted expiration time of the token. Empty when the token has no expiration time or cannot be decoded.
+     */
+    expires_at?: string;
+    payload?: WebTabJwtPayload;
+};
+
+export type DebugWebTabJwtResponse = {
+    readonly code?: number;
+    /**
+     * Result message. A failure message is returned when the token is missing, invalid, or JSON Web Token authentication is not enabled.
+     */
+    readonly message?: string;
+    data?: WebTabJwtDebugResult;
+};
+
 export type CreateABankAccountResponseWritable = {
     bankaccount?: Bankaccount;
 };
@@ -24280,6 +24951,9 @@ export type BillWritable = {
     place_of_supply?: PlaceOfSupply;
     permit_number?: PermitNumber;
     gst_no?: GstNo;
+    shipping_gst_no?: ShippingGstNo;
+    shipping_trader_name?: ShippingTraderName;
+    shipping_legal_name?: ShippingLegalName;
     gst_treatment?: GstTreatment;
     tax_treatment?: TaxTreatment;
     tax_reg_no?: TaxRegNo;
@@ -24336,6 +25010,14 @@ export type BillWritable = {
     reverse_charge_vat_total?: ReverseChargeVatTotal;
     balance?: Balance;
     billing_address?: BillingAddress;
+    shipping_address_id?: ShippingAddressId;
+    shipping_address?: ShippingAddress;
+    attention?: DeliveryAttention;
+    delivery_org_address_id?: DeliveryOrgAddressId;
+    delivery_customer_id?: DeliveryCustomerId;
+    delivery_customer_address_id?: DeliveryCustomerAddressId;
+    delivery_customer_name?: DeliveryCustomerName;
+    delivery_address?: DeliveryAddress;
     payments?: Payments;
     vendor_credits?: VendorCredits;
     created_time?: CreatedTime;
@@ -24711,6 +25393,7 @@ export type UpdateAContactResponseWritable = {
         tax_treatment?: TaxTreatment;
         tax_regime?: TaxRegime;
         legal_name?: LegalName;
+        trader_name?: TraderName;
         is_tds_registered?: IsTdsRegistered;
         vat_treatment?: VatTreatment;
         gst_treatment?: GstTreatment;
@@ -24785,6 +25468,7 @@ export type GetContactResponseWritable = {
         tax_treatment?: TaxTreatment;
         tax_regime?: TaxRegime;
         legal_name?: LegalName;
+        trader_name?: TraderName;
         is_tds_registered?: IsTdsRegistered;
         vat_treatment?: VatTreatment;
         gst_treatment?: GstTreatment;
@@ -29628,6 +30312,9 @@ export type UpdateVendorCreditResponseWritable = {
         destination_of_supply?: DestinationOfSupply;
         place_of_supply?: PlaceOfSupply;
         gst_no?: GstNo;
+        shipping_gst_no?: ShippingGstNo;
+        shipping_trader_name?: ShippingTraderName;
+        shipping_legal_name?: ShippingLegalName;
         gst_treatment?: GstTreatment;
         tax_treatment?: TaxTreatment;
         pricebook_id?: PricebookId;
@@ -29724,6 +30411,14 @@ export type UpdateVendorCreditResponseWritable = {
         created_time?: CreatedTime;
         last_modified_time?: LastModifiedTime;
         tags?: TagsResponse;
+        shipping_address_id?: ShippingAddressId;
+        shipping_address?: ShippingAddress;
+        attention?: DeliveryAttention;
+        delivery_org_address_id?: DeliveryOrgAddressId;
+        delivery_customer_id?: DeliveryCustomerId;
+        delivery_customer_address_id?: DeliveryCustomerAddressId;
+        delivery_customer_name?: DeliveryCustomerName;
+        delivery_address?: DeliveryAddress;
     };
 };
 
@@ -29738,6 +30433,9 @@ export type GetVendorCreditResponseWritable = {
         destination_of_supply?: DestinationOfSupply;
         place_of_supply?: PlaceOfSupply;
         gst_no?: GstNo;
+        shipping_gst_no?: ShippingGstNo;
+        shipping_trader_name?: ShippingTraderName;
+        shipping_legal_name?: ShippingLegalName;
         gst_treatment?: GstTreatment;
         tax_treatment?: TaxTreatment;
         pricebook_id?: PricebookId;
@@ -29821,6 +30519,14 @@ export type GetVendorCreditResponseWritable = {
         bills_credited?: BillsCredited;
         created_time?: CreatedTime;
         last_modified_time?: LastModifiedTime;
+        shipping_address_id?: ShippingAddressId;
+        shipping_address?: ShippingAddress;
+        attention?: DeliveryAttention;
+        delivery_org_address_id?: DeliveryOrgAddressId;
+        delivery_customer_id?: DeliveryCustomerId;
+        delivery_customer_address_id?: DeliveryCustomerAddressId;
+        delivery_customer_name?: DeliveryCustomerName;
+        delivery_address?: DeliveryAddress;
     };
 };
 
@@ -30164,6 +30870,37 @@ export type GetVendorPaymentEmailContentResponseWritable = {
      * List of errors if any
      */
     error_list?: Array<string>;
+};
+
+export type CreateWebTabResponseWritable = {
+    tab?: WebTabResponse;
+};
+
+export type UpdateWebTabResponseWritable = {
+    tab?: WebTabResponse;
+};
+
+export type GetWebTabResponseWritable = {
+    tab?: WebTabResponse;
+};
+
+export type ListWebTabsResponseWritable = {
+    tabs?: Array<WebTabListItem>;
+};
+
+export type UpdateWebTabStatusResponseWritable = {
+    data?: WebTabListItem;
+};
+
+export type ListPortalWebTabsResponseWritable = {
+    /**
+     * Portal web tabs configured for the organization.
+     */
+    tabs?: Array<PortalWebTab>;
+};
+
+export type DebugWebTabJwtResponseWritable = {
+    data?: WebTabJwtDebugResult;
 };
 
 /**
@@ -32623,6 +33360,32 @@ export type UpdateBillBillingAddressResponses = {
 };
 
 export type UpdateBillBillingAddressResponse = UpdateBillBillingAddressResponses[keyof UpdateBillBillingAddressResponses];
+
+export type UpdateBillShippingAddressData = {
+    body?: UpdateShippingAddressRequest;
+    path: {
+        /**
+         * Unique identifier of the bill.
+         */
+        bill_id: string;
+    };
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/bills/{bill_id}/address/shipping';
+};
+
+export type UpdateBillShippingAddressResponses = {
+    /**
+     * OK
+     */
+    200: UpdateShippingAddressResponse;
+};
+
+export type UpdateBillShippingAddressResponse = UpdateBillShippingAddressResponses[keyof UpdateBillShippingAddressResponses];
 
 export type ListBillPaymentsData = {
     body?: never;
@@ -49955,6 +50718,32 @@ export type UpdateRecurringBillResponses = {
 
 export type UpdateRecurringBillResponse = UpdateRecurringBillResponses[keyof UpdateRecurringBillResponses];
 
+export type UpdateRecurringBillShippingAddressData = {
+    body?: UpdateShippingAddressRequest;
+    path: {
+        /**
+         * Unique identifier of the recurring bill.
+         */
+        recurring_bill_id: string;
+    };
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/recurringbills/{recurring_bill_id}/address/shipping';
+};
+
+export type UpdateRecurringBillShippingAddressResponses = {
+    /**
+     * OK
+     */
+    200: UpdateShippingAddressResponse;
+};
+
+export type UpdateRecurringBillShippingAddressResponse = UpdateRecurringBillShippingAddressResponses[keyof UpdateRecurringBillShippingAddressResponses];
+
 export type DeleteRecurringBillData = {
     body?: never;
     path: {
@@ -55581,6 +56370,32 @@ export type UpdateVendorCreditResponses = {
 
 export type UpdateVendorCreditResponse2 = UpdateVendorCreditResponses[keyof UpdateVendorCreditResponses];
 
+export type UpdateVendorCreditShippingAddressData = {
+    body?: UpdateShippingAddressRequest;
+    path: {
+        /**
+         * Unique identifier of the vendor credit.
+         */
+        vendor_credit_id: string;
+    };
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/vendorcredits/{vendor_credit_id}/address/shipping';
+};
+
+export type UpdateVendorCreditShippingAddressResponses = {
+    /**
+     * OK
+     */
+    200: UpdateShippingAddressResponse;
+};
+
+export type UpdateVendorCreditShippingAddressResponse = UpdateVendorCreditShippingAddressResponses[keyof UpdateVendorCreditShippingAddressResponses];
+
 export type MarkVendorCreditOpenData = {
     body?: never;
     path: {
@@ -56517,3 +57332,200 @@ export type EmailVendorPaymentResponses = {
 };
 
 export type EmailVendorPaymentResponse = EmailVendorPaymentResponses[keyof EmailVendorPaymentResponses];
+
+export type ListWebTabsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/settings/tabs';
+};
+
+export type ListWebTabsResponses = {
+    /**
+     * OK
+     */
+    200: ListWebTabsResponse;
+};
+
+export type ListWebTabsResponse2 = ListWebTabsResponses[keyof ListWebTabsResponses];
+
+export type CreateWebTabData = {
+    body?: CreateWebTabRequest;
+    path?: never;
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/settings/tabs';
+};
+
+export type CreateWebTabResponses = {
+    /**
+     * Created
+     */
+    201: CreateWebTabResponse;
+};
+
+export type CreateWebTabResponse2 = CreateWebTabResponses[keyof CreateWebTabResponses];
+
+export type DeleteWebTabData = {
+    body?: never;
+    path: {
+        /**
+         * Unique identifier of the web tab.
+         */
+        webtab_id: string;
+    };
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/settings/tabs/{webtab_id}';
+};
+
+export type DeleteWebTabResponses = {
+    /**
+     * OK
+     */
+    200: DeleteWebTabResponse;
+};
+
+export type DeleteWebTabResponse2 = DeleteWebTabResponses[keyof DeleteWebTabResponses];
+
+export type GetWebTabData = {
+    body?: never;
+    path: {
+        /**
+         * Unique identifier of the web tab.
+         */
+        webtab_id: string;
+    };
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/settings/tabs/{webtab_id}';
+};
+
+export type GetWebTabResponses = {
+    /**
+     * OK
+     */
+    200: GetWebTabResponse;
+};
+
+export type GetWebTabResponse2 = GetWebTabResponses[keyof GetWebTabResponses];
+
+export type UpdateWebTabData = {
+    body?: UpdateWebTabRequest;
+    path: {
+        /**
+         * Unique identifier of the web tab.
+         */
+        webtab_id: string;
+    };
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/settings/tabs/{webtab_id}';
+};
+
+export type UpdateWebTabResponses = {
+    /**
+     * OK
+     */
+    200: UpdateWebTabResponse;
+};
+
+export type UpdateWebTabResponse2 = UpdateWebTabResponses[keyof UpdateWebTabResponses];
+
+export type UpdateWebTabStatusData = {
+    body?: never;
+    path: {
+        /**
+         * Unique identifier of the web tab.
+         */
+        webtab_id: string;
+    };
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+        /**
+         * Set to <code>true</code> to activate or <code>false</code> to deactivate the web tab.
+         */
+        active: boolean;
+    };
+    url: '/settings/tabs/{webtab_id}/status';
+};
+
+export type UpdateWebTabStatusResponses = {
+    /**
+     * OK
+     */
+    200: UpdateWebTabStatusResponse;
+};
+
+export type UpdateWebTabStatusResponse2 = UpdateWebTabStatusResponses[keyof UpdateWebTabStatusResponses];
+
+export type ListPortalWebTabsData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/settings/portal/tabs';
+};
+
+export type ListPortalWebTabsResponses = {
+    /**
+     * OK
+     */
+    200: ListPortalWebTabsResponse;
+};
+
+export type ListPortalWebTabsResponse2 = ListPortalWebTabsResponses[keyof ListPortalWebTabsResponses];
+
+export type DebugWebTabJwtData = {
+    body?: DebugWebTabJwtRequest;
+    path: {
+        /**
+         * Unique identifier of the web tab.
+         */
+        webtab_id: string;
+    };
+    query: {
+        /**
+         * ID of the organization
+         */
+        organization_id: string;
+    };
+    url: '/settings/tabs/{webtab_id}/debug';
+};
+
+export type DebugWebTabJwtResponses = {
+    /**
+     * OK
+     */
+    200: DebugWebTabJwtResponse;
+};
+
+export type DebugWebTabJwtResponse2 = DebugWebTabJwtResponses[keyof DebugWebTabJwtResponses];

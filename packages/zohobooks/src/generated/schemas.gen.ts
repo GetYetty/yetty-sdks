@@ -5154,6 +5154,36 @@ export const gst_noSchema = {
     'x-node_unavailable_in': []
 } as const;
 
+export const shipping_gst_noSchema = {
+    description: 'GSTIN or URP of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 15 characters.',
+    type: 'string',
+    example: '22AAAAA0000A1Z5',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const shipping_trader_nameSchema = {
+    description: 'Trader name of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 100 characters.',
+    type: 'string',
+    example: 'Zylker Traders',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const shipping_legal_nameSchema = {
+    description: 'Legal name of the shipping recipient. Used in e-Way Bills and e-Invoices. Maximum length: 100 characters.',
+    type: 'string',
+    example: 'Zylker Traders Private Limited',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
 export const tax_reg_noSchema = {
     description: 'Tax Registration Number (TRN) of the vendor.',
     type: 'string',
@@ -5962,6 +5992,15 @@ export const billSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         gst_treatment: {
             $ref: '#/components/schemas/gst_treatment'
         },
@@ -6129,6 +6168,30 @@ export const billSchema = {
         },
         billing_address: {
             $ref: '#/components/schemas/billing_address'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        shipping_address: {
+            $ref: '#/components/schemas/shipping_address'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        delivery_customer_name: {
+            $ref: '#/components/schemas/delivery_customer_name'
+        },
+        delivery_address: {
+            $ref: '#/components/schemas/delivery_address'
         },
         payments: {
             $ref: '#/components/schemas/payments'
@@ -6356,6 +6419,15 @@ export const create_a_bill_requestSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         tax_reg_no: {
             $ref: '#/components/schemas/tax_reg_no'
         },
@@ -6550,6 +6622,21 @@ export const create_a_bill_requestSchema = {
         },
         approvers: {
             $ref: '#/components/schemas/approvers'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
         }
     }
 } as const;
@@ -6733,6 +6820,15 @@ export const update_a_bill_requestSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         tax_reg_no: {
             $ref: '#/components/schemas/tax_reg_no'
         },
@@ -6915,6 +7011,21 @@ export const update_a_bill_requestSchema = {
         },
         approvers: {
             $ref: '#/components/schemas/approvers'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
         }
     }
 } as const;
@@ -7392,6 +7503,295 @@ export const is_peppol_supportedSchema = {
         'uae'
     ],
     'x-node_unavailable_in': []
+} as const;
+
+export const shipping_address_idSchema = {
+    description: 'Unique identifier of the shipping address of the bill.',
+    type: 'string',
+    example: '460000000044031',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const shipping_addressSchema = {
+    description: 'Shipping address of the bill.',
+    type: 'object',
+    properties: {
+        company_name: {
+            description: 'Company name at the shipping address.',
+            type: 'string',
+            example: 'Bowman and Co'
+        },
+        address: {
+            description: 'Address line 1 of the shipping address.',
+            type: 'string',
+            example: '123 Main St'
+        },
+        street2: {
+            description: 'Address line 2 of the shipping address.',
+            type: 'string',
+            example: 'Suite 100'
+        },
+        city: {
+            description: 'City of the shipping address.',
+            type: 'string',
+            example: 'New York'
+        },
+        state: {
+            description: 'State or province of the shipping address.',
+            type: 'string',
+            example: 'New York'
+        },
+        zip: {
+            description: 'ZIP or postal code of the shipping address.',
+            type: 'string',
+            example: '10001'
+        },
+        country: {
+            description: 'Country of the shipping address.',
+            type: 'string',
+            example: 'US'
+        },
+        fax: {
+            description: 'Fax number of the shipping address.',
+            type: 'string',
+            example: ''
+        },
+        phone: {
+            description: 'Phone number of the shipping address.',
+            type: 'string',
+            example: '+1-212-555-0100'
+        },
+        attention: {
+            description: 'Attention person at the shipping address.',
+            type: 'string',
+            example: 'John Smith'
+        }
+    },
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const delivery_attentionSchema = {
+    description: 'Attention person at the Deliver To address of the bill. Maximum length: 100 characters.',
+    type: 'string',
+    example: 'Tony',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const delivery_org_address_idSchema = {
+    description: 'Unique identifier of the organization, warehouse or location address used as the Deliver To address of the bill.',
+    type: 'string',
+    example: '4815000000044077',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const delivery_customer_idSchema = {
+    description: 'Unique identifier of the customer whose address is used as the Deliver To address of the bill.',
+    type: 'string',
+    example: '4815000000044066',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const delivery_customer_address_idSchema = {
+    description: 'Unique identifier of the customer address used as the Deliver To address of the bill. Use it along with <code>delivery_customer_id</code>.',
+    type: 'string',
+    example: '460000000026061',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const delivery_customer_nameSchema = {
+    description: 'Name of the customer whose address is used as the Deliver To address of the bill.',
+    type: 'string',
+    example: 'Tony',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const delivery_addressSchema = {
+    description: 'Deliver To address of the bill.',
+    type: 'object',
+    properties: {
+        address_id: {
+            description: 'Unique identifier of the Deliver To address.',
+            type: 'string',
+            example: '460000000026061'
+        },
+        address: {
+            description: 'Address line 1 of the Deliver To address.',
+            type: 'string',
+            example: '123 Main St'
+        },
+        street2: {
+            description: 'Address line 2 of the Deliver To address.',
+            type: 'string',
+            example: 'Suite 100'
+        },
+        city: {
+            description: 'City of the Deliver To address.',
+            type: 'string',
+            example: 'New York'
+        },
+        state: {
+            description: 'State or province of the Deliver To address.',
+            type: 'string',
+            example: 'New York'
+        },
+        country: {
+            description: 'Country of the Deliver To address.',
+            type: 'string',
+            example: 'US'
+        },
+        zip: {
+            description: 'ZIP or postal code of the Deliver To address.',
+            type: 'string',
+            example: '10001'
+        },
+        phone: {
+            description: 'Phone number of the Deliver To address.',
+            type: 'string',
+            example: '+1-212-555-0100'
+        },
+        attention: {
+            description: 'Attention person at the Deliver To address.',
+            type: 'string',
+            example: 'John Smith'
+        }
+    },
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const update_shipping_address_requestSchema = {
+    type: 'object',
+    properties: {
+        company_name: {
+            description: 'Company name at the shipping address.',
+            type: 'string',
+            example: 'Bowman and Co',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        address: {
+            description: 'Address line 1 of the shipping address. Maximum length: 500 characters.',
+            type: 'string',
+            example: '123 Main St',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        street2: {
+            description: 'Address line 2 of the shipping address. Maximum length: 255 characters.',
+            type: 'string',
+            example: 'Suite 100',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        city: {
+            description: 'City of the shipping address. Maximum length: 50 characters.',
+            type: 'string',
+            example: 'New York',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        state: {
+            description: 'State or province of the shipping address. Maximum length: 50 characters.',
+            type: 'string',
+            example: 'New York',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        zip: {
+            description: 'ZIP or postal code of the shipping address. Maximum length: 50 characters.',
+            type: 'string',
+            example: '10001',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        country: {
+            description: 'Country of the shipping address. Maximum length: 50 characters.',
+            type: 'string',
+            example: 'US',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        fax: {
+            description: 'Fax number of the shipping address. Maximum length: 50 characters.',
+            type: 'string',
+            example: '',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        phone: {
+            description: 'Phone number of the shipping address. Maximum length: 50 characters.',
+            type: 'string',
+            example: '+1-212-555-0100',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        },
+        attention: {
+            description: 'Attention person at the shipping address. Maximum length: 100 characters.',
+            type: 'string',
+            example: 'John Smith',
+            'x-node_available_in': [
+                'in'
+            ],
+            'x-node_unavailable_in': []
+        }
+    }
+} as const;
+
+export const update_shipping_address_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            example: 0,
+            readOnly: true
+        },
+        message: {
+            type: 'string',
+            example: 'Shipping address updated',
+            readOnly: true
+        }
+    }
 } as const;
 
 export const category_responseSchema = {
@@ -9054,6 +9454,9 @@ export const contact_responseSchema = {
         legal_name: {
             $ref: '#/components/schemas/legal_name'
         },
+        trader_name: {
+            $ref: '#/components/schemas/trader_name'
+        },
         is_tds_registered: {
             $ref: '#/components/schemas/is_tds_registered'
         },
@@ -9588,7 +9991,8 @@ export const legal_nameSchema = {
     example: 'Zylker Trading LLC',
     'x-node_available_in': [
         'mx',
-        'uae'
+        'uae',
+        'in'
     ],
     'x-node_unavailable_in': []
 } as const;
@@ -9733,45 +10137,6 @@ export const state_codeSchema = {
     example: 'CA'
 } as const;
 
-export const shipping_addressSchema = {
-    description: 'Shipping address information for the contact.',
-    type: 'object',
-    properties: {
-        attention: {
-            $ref: '#/components/schemas/attention'
-        },
-        address: {
-            $ref: '#/components/schemas/address'
-        },
-        street2: {
-            $ref: '#/components/schemas/street2'
-        },
-        state_code: {
-            $ref: '#/components/schemas/state_code'
-        },
-        city: {
-            $ref: '#/components/schemas/city'
-        },
-        state: {
-            $ref: '#/components/schemas/state'
-        },
-        zip: {
-            $ref: '#/components/schemas/zip'
-        },
-        country: {
-            $ref: '#/components/schemas/country'
-        },
-        fax: {
-            $ref: '#/components/schemas/fax'
-        },
-        phone: {
-            description: 'The contact phone number associated with the address. Max-length [50]',
-            type: 'string',
-            example: '+1-925-921-9201'
-        }
-    }
-} as const;
-
 export const address_infoSchema = {
     description: 'Additional address information for the contact.',
     type: 'object',
@@ -9779,6 +10144,9 @@ export const address_infoSchema = {
         address_id: {
             $ref: '#/components/schemas/address_id'
         },
+        company_name: {
+            $ref: '#/components/schemas/address_company_name'
+        },
         attention: {
             $ref: '#/components/schemas/attention'
         },
@@ -9807,6 +10175,9 @@ export const address_infoSchema = {
             description: 'The contact phone number associated with the address. Max-length [50]',
             type: 'string',
             example: '+1-925-921-9201'
+        },
+        tax_info_id: {
+            $ref: '#/components/schemas/address_tax_info_id'
         }
     }
 } as const;
@@ -10089,6 +10460,9 @@ export const create_a_contact_requestSchema = {
         },
         legal_name: {
             $ref: '#/components/schemas/legal_name'
+        },
+        trader_name: {
+            $ref: '#/components/schemas/trader_name'
         },
         registration_details: {
             $ref: '#/components/schemas/registration_details'
@@ -10412,6 +10786,9 @@ export const update_a_contact_requestSchema = {
         legal_name: {
             $ref: '#/components/schemas/legal_name'
         },
+        trader_name: {
+            $ref: '#/components/schemas/trader_name'
+        },
         registration_details: {
             $ref: '#/components/schemas/registration_details'
         },
@@ -10559,6 +10936,9 @@ export const update_a_contact_responseSchema = {
                 },
                 legal_name: {
                     $ref: '#/components/schemas/legal_name'
+                },
+                trader_name: {
+                    $ref: '#/components/schemas/trader_name'
                 },
                 is_tds_registered: {
                     $ref: '#/components/schemas/is_tds_registered'
@@ -10781,6 +11161,9 @@ export const get_contact_responseSchema = {
                 },
                 legal_name: {
                     $ref: '#/components/schemas/legal_name'
+                },
+                trader_name: {
+                    $ref: '#/components/schemas/trader_name'
                 },
                 is_tds_registered: {
                     $ref: '#/components/schemas/is_tds_registered'
@@ -11239,6 +11622,9 @@ export const get_contact_addresses_responseSchema = {
 export const add_additional_address_requestSchema = {
     type: 'object',
     properties: {
+        company_name: {
+            $ref: '#/components/schemas/address_company_name'
+        },
         attention: {
             $ref: '#/components/schemas/attention'
         },
@@ -11267,6 +11653,9 @@ export const add_additional_address_requestSchema = {
             description: 'The contact phone number associated with the address. Max-length [50]',
             type: 'string',
             example: '+1-925-921-9201'
+        },
+        tax_info_id: {
+            $ref: '#/components/schemas/address_tax_info_id'
         }
     }
 } as const;
@@ -11296,6 +11685,9 @@ export const edit_additional_address_requestSchema = {
     ],
     type: 'object',
     properties: {
+        company_name: {
+            $ref: '#/components/schemas/address_company_name'
+        },
         attention: {
             $ref: '#/components/schemas/attention'
         },
@@ -11324,6 +11716,9 @@ export const edit_additional_address_requestSchema = {
             description: 'The contact phone number associated with the address. Max-length [50]',
             type: 'string',
             example: '+1-925-921-9201'
+        },
+        tax_info_id: {
+            $ref: '#/components/schemas/address_tax_info_id'
         },
         address_id: {
             description: 'Address id of the address. Note: This value is a set of numeric characters.',
@@ -12880,6 +13275,36 @@ export const contact_comment_requestSchema = {
     }
 } as const;
 
+export const trader_nameSchema = {
+    description: 'Trade name of the contact. Maximum length: 100 characters.',
+    type: 'string',
+    example: 'Zylker Trading LLC',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const address_company_nameSchema = {
+    description: 'Name of the company at the address. Applicable only for vendors. Maximum length: 100 characters.',
+    type: 'string',
+    example: 'Bowman and Co',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
+export const address_tax_info_idSchema = {
+    description: 'Unique identifier of the tax information linked to the address.',
+    type: 'string',
+    example: '460000000070001',
+    'x-node_available_in': [
+        'in'
+    ],
+    'x-node_unavailable_in': []
+} as const;
+
 export const creditnote_responseSchema = {
     type: 'object',
     properties: {
@@ -13101,36 +13526,6 @@ export const creditnote_responseSchema = {
             $ref: '#/components/schemas/terms'
         }
     }
-} as const;
-
-export const shipping_gst_noSchema = {
-    description: 'GSTIN of the shipping party, when it differs from the billed customer. Used for e-Way Bill and e-Invoice compliance. Max-length [15].',
-    type: 'string',
-    example: '22AAAAA0000A1Z5',
-    'x-node_available_in': [
-        'in'
-    ],
-    'x-node_unavailable_in': []
-} as const;
-
-export const shipping_trader_nameSchema = {
-    description: 'Trade name of the shipping party, when it differs from the billed customer. Used for e-Way Bill and e-Invoice compliance. Max-length [100].',
-    type: 'string',
-    example: 'ABC Traders',
-    'x-node_available_in': [
-        'in'
-    ],
-    'x-node_unavailable_in': []
-} as const;
-
-export const shipping_legal_nameSchema = {
-    description: 'Legal name of the shipping party, when it differs from the billed customer. Used for e-Invoice compliance. Max-length [100].',
-    type: 'string',
-    example: 'ABC Traders Pvt Ltd',
-    'x-node_available_in': [
-        'in'
-    ],
-    'x-node_unavailable_in': []
 } as const;
 
 export const cfdi_usageSchema = {
@@ -14917,58 +15312,6 @@ export const email_history_responseSchema = {
                     }
                 }
             }
-        }
-    }
-} as const;
-
-export const update_shipping_address_requestSchema = {
-    type: 'object',
-    properties: {
-        address: {
-            description: 'Billing address for the invoice',
-            type: 'string',
-            example: 'Suite 125, McMillan Avenue'
-        },
-        city: {
-            description: 'City of the customer\'s billing address.',
-            type: 'string',
-            example: 'San Francisco'
-        },
-        state: {
-            description: 'State of the customer\'s billing address.',
-            type: 'string',
-            example: 'CA'
-        },
-        zip: {
-            description: 'Zip code of the customer\'s billing address.',
-            type: 'string',
-            example: 94134
-        },
-        country: {
-            description: 'Country of the customer\'s billing address.',
-            type: 'string',
-            example: 'USA'
-        },
-        fax: {
-            description: 'Customer\'s fax number.',
-            type: 'string',
-            example: '+1-925-924-9600'
-        }
-    }
-} as const;
-
-export const update_shipping_address_responseSchema = {
-    type: 'object',
-    properties: {
-        code: {
-            type: 'integer',
-            example: 0,
-            readOnly: true
-        },
-        message: {
-            type: 'string',
-            example: 'Shipping address updated',
-            readOnly: true
         }
     }
 } as const;
@@ -25345,12 +25688,6 @@ export const billing_address_idSchema = {
     description: 'Unique identifier of the billing address to be used for this invoice. Use the `billing_address_id` returned by the Addresses API for the same customer and organization. This address appears on the invoice document and is used for billing purposes. If omitted, the customer\'s default billing address will be used. Note: This value is a set of numeric characters.',
     type: 'string',
     example: '218500000000142012'
-} as const;
-
-export const shipping_address_idSchema = {
-    description: 'Unique identifier of the shipping address to be used for this invoice. Use the `shipping_address_id` returned by the Addresses API for the same customer and organization. This address appears on the invoice document and is used for delivery purposes. If omitted, the customer\'s default shipping address will be used. Note: This value is a set of numeric characters.',
-    type: 'string',
-    example: '218500000000142014'
 } as const;
 
 export const automatic_tax_enabledSchema = {
@@ -36623,16 +36960,6 @@ export const delivery_dateSchema = {
     example: '2014-02-10'
 } as const;
 
-export const delivery_org_address_idSchema = {
-    description: 'Unique identifier of the organization address where the goods or services from this purchase order should be delivered. This field specifies the delivery location within your organization, such as a warehouse, office, or branch location. The address details are retrieved from your organization\'s address book and displayed on the purchase order for vendor reference. Note: This value is a set of numeric characters.',
-    type: 'string'
-} as const;
-
-export const delivery_customer_idSchema = {
-    description: 'Unique identifier of the customer for whom the goods or services in this purchase order are being procured. This field is used when the purchase order is created on behalf of a customer, such as in drop-shipping scenarios or when procuring items for specific customer projects. The customer information may be displayed on the purchase order for vendor reference. Note: This value is a set of numeric characters.',
-    type: 'string'
-} as const;
-
 export const organization_address_idSchema = {
     description: 'ID of organization address. Note: This value is a set of numeric characters.',
     type: 'string'
@@ -36741,54 +37068,6 @@ export const is_one_off_addressSchema = {
     example: true
 } as const;
 
-export const delivery_addressSchema = {
-    type: 'object',
-    properties: {
-        zip: {
-            $ref: '#/components/schemas/zip'
-        },
-        is_verifiable: {
-            $ref: '#/components/schemas/is_verifiable'
-        },
-        state: {
-            $ref: '#/components/schemas/state'
-        },
-        address1: {
-            $ref: '#/components/schemas/address1'
-        },
-        address2: {
-            $ref: '#/components/schemas/address2'
-        },
-        is_valid: {
-            $ref: '#/components/schemas/is_valid'
-        },
-        city: {
-            $ref: '#/components/schemas/city'
-        },
-        country: {
-            $ref: '#/components/schemas/country'
-        },
-        address: {
-            $ref: '#/components/schemas/address'
-        },
-        email: {
-            $ref: '#/components/schemas/email'
-        },
-        is_primary: {
-            $ref: '#/components/schemas/is_primary'
-        },
-        organization_address_id: {
-            $ref: '#/components/schemas/organization_address_id'
-        },
-        phone: {
-            $ref: '#/components/schemas/phone'
-        },
-        is_verified: {
-            $ref: '#/components/schemas/is_verified'
-        }
-    }
-} as const;
-
 export const purchaseorderSchema = {
     type: 'object',
     properties: {
@@ -36803,6 +37082,15 @@ export const purchaseorderSchema = {
         },
         gst_no: {
             $ref: '#/components/schemas/gst_no'
+        },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
         },
         gst_treatment: {
             $ref: '#/components/schemas/gst_treatment'
@@ -37037,6 +37325,15 @@ export const create_a_purchase_order_requestSchema = {
         },
         gst_no: {
             $ref: '#/components/schemas/gst_no'
+        },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
         },
         source_of_supply: {
             $ref: '#/components/schemas/source_of_supply'
@@ -37342,6 +37639,15 @@ export const update_a_purchase_order_requestSchema = {
         },
         gst_no: {
             $ref: '#/components/schemas/gst_no'
+        },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
         },
         source_of_supply: {
             $ref: '#/components/schemas/source_of_supply'
@@ -39209,6 +39515,15 @@ export const recurring_billSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         tax_treatment: {
             $ref: '#/components/schemas/tax_treatment'
         },
@@ -39295,6 +39610,30 @@ export const recurring_billSchema = {
         },
         tags: {
             $ref: '#/components/schemas/tags_response'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        shipping_address: {
+            $ref: '#/components/schemas/shipping_address'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        delivery_customer_name: {
+            $ref: '#/components/schemas/delivery_customer_name'
+        },
+        delivery_address: {
+            $ref: '#/components/schemas/delivery_address'
         }
     }
 } as const;
@@ -39338,6 +39677,15 @@ export const create_a_recurring_bill_requestSchema = {
         },
         gst_no: {
             $ref: '#/components/schemas/gst_no'
+        },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
         },
         tax_treatment: {
             $ref: '#/components/schemas/tax_treatment'
@@ -39507,6 +39855,21 @@ export const create_a_recurring_bill_requestSchema = {
         },
         tags: {
             $ref: '#/components/schemas/tags'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
         }
     }
 } as const;
@@ -39598,6 +39961,15 @@ export const update_a_recurring_bill_requestSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         tax_treatment: {
             $ref: '#/components/schemas/tax_treatment'
         },
@@ -39769,6 +40141,21 @@ export const update_a_recurring_bill_requestSchema = {
         },
         tags: {
             $ref: '#/components/schemas/tags'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
         }
     }
 } as const;
@@ -53615,6 +54002,15 @@ export const vendor_credit_responseSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         gst_treatment: {
             $ref: '#/components/schemas/gst_treatment'
         },
@@ -53863,6 +54259,30 @@ export const vendor_credit_responseSchema = {
         },
         last_modified_time: {
             $ref: '#/components/schemas/last_modified_time'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        shipping_address: {
+            $ref: '#/components/schemas/shipping_address'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        delivery_customer_name: {
+            $ref: '#/components/schemas/delivery_customer_name'
+        },
+        delivery_address: {
+            $ref: '#/components/schemas/delivery_address'
         }
     }
 } as const;
@@ -54147,6 +54567,15 @@ export const create_a_vendor_credit_requestSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         source_of_supply: {
             $ref: '#/components/schemas/source_of_supply'
         },
@@ -54191,6 +54620,21 @@ export const create_a_vendor_credit_requestSchema = {
         },
         tags: {
             $ref: '#/components/schemas/tags'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
         }
     }
 } as const;
@@ -54315,6 +54759,15 @@ export const update_vendor_credit_requestSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         source_of_supply: {
             $ref: '#/components/schemas/source_of_supply'
         },
@@ -54359,6 +54812,21 @@ export const update_vendor_credit_requestSchema = {
         },
         tags: {
             $ref: '#/components/schemas/tags'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
         }
     }
 } as const;
@@ -54399,6 +54867,15 @@ export const update_vendor_credit_responseSchema = {
                 },
                 gst_no: {
                     $ref: '#/components/schemas/gst_no'
+                },
+                shipping_gst_no: {
+                    $ref: '#/components/schemas/shipping_gst_no'
+                },
+                shipping_trader_name: {
+                    $ref: '#/components/schemas/shipping_trader_name'
+                },
+                shipping_legal_name: {
+                    $ref: '#/components/schemas/shipping_legal_name'
                 },
                 gst_treatment: {
                     $ref: '#/components/schemas/gst_treatment'
@@ -54672,6 +55149,30 @@ export const update_vendor_credit_responseSchema = {
                 },
                 tags: {
                     $ref: '#/components/schemas/tags_response'
+                },
+                shipping_address_id: {
+                    $ref: '#/components/schemas/shipping_address_id'
+                },
+                shipping_address: {
+                    $ref: '#/components/schemas/shipping_address'
+                },
+                attention: {
+                    $ref: '#/components/schemas/delivery_attention'
+                },
+                delivery_org_address_id: {
+                    $ref: '#/components/schemas/delivery_org_address_id'
+                },
+                delivery_customer_id: {
+                    $ref: '#/components/schemas/delivery_customer_id'
+                },
+                delivery_customer_address_id: {
+                    $ref: '#/components/schemas/delivery_customer_address_id'
+                },
+                delivery_customer_name: {
+                    $ref: '#/components/schemas/delivery_customer_name'
+                },
+                delivery_address: {
+                    $ref: '#/components/schemas/delivery_address'
                 }
             }
         }
@@ -54720,6 +55221,15 @@ export const get_vendor_credit_responseSchema = {
                 },
                 gst_no: {
                     $ref: '#/components/schemas/gst_no'
+                },
+                shipping_gst_no: {
+                    $ref: '#/components/schemas/shipping_gst_no'
+                },
+                shipping_trader_name: {
+                    $ref: '#/components/schemas/shipping_trader_name'
+                },
+                shipping_legal_name: {
+                    $ref: '#/components/schemas/shipping_legal_name'
                 },
                 gst_treatment: {
                     $ref: '#/components/schemas/gst_treatment'
@@ -54960,6 +55470,30 @@ export const get_vendor_credit_responseSchema = {
                 },
                 last_modified_time: {
                     $ref: '#/components/schemas/last_modified_time'
+                },
+                shipping_address_id: {
+                    $ref: '#/components/schemas/shipping_address_id'
+                },
+                shipping_address: {
+                    $ref: '#/components/schemas/shipping_address'
+                },
+                attention: {
+                    $ref: '#/components/schemas/delivery_attention'
+                },
+                delivery_org_address_id: {
+                    $ref: '#/components/schemas/delivery_org_address_id'
+                },
+                delivery_customer_id: {
+                    $ref: '#/components/schemas/delivery_customer_id'
+                },
+                delivery_customer_address_id: {
+                    $ref: '#/components/schemas/delivery_customer_address_id'
+                },
+                delivery_customer_name: {
+                    $ref: '#/components/schemas/delivery_customer_name'
+                },
+                delivery_address: {
+                    $ref: '#/components/schemas/delivery_address'
                 }
             }
         }
@@ -56607,6 +57141,730 @@ export const get_vendor_payment_email_content_responseSchema = {
     }
 } as const;
 
+export const web_tab_responseSchema = {
+    type: 'object',
+    properties: {
+        tab_id: {
+            type: 'string',
+            description: 'Unique identifier of the web tab.',
+            example: '982000000567001'
+        },
+        name: {
+            type: 'string',
+            description: 'Name of the web tab.',
+            example: 'new-tab'
+        },
+        placeholder: {
+            type: 'string',
+            description: 'Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.',
+            example: 'tb_new_tab'
+        },
+        tab_source: {
+            type: 'string',
+            description: 'Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.',
+            example: 'url'
+        },
+        url: {
+            type: 'string',
+            description: 'URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.',
+            example: 'https://www.zylker.com/login'
+        },
+        shared_mode: {
+            type: 'string',
+            description: 'Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.',
+            example: 'selected'
+        },
+        shared_to: {
+            type: 'array',
+            description: 'Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.',
+            items: {
+                $ref: '#/components/schemas/web-tab-shared-to-response'
+            }
+        },
+        portal_webtab: {
+            type: 'boolean',
+            description: 'Whether this web tab is available in the customer and vendor portals.',
+            example: false
+        },
+        is_zoho_url: {
+            type: 'boolean',
+            description: 'Whether the URL is a Zoho URL.',
+            example: false
+        },
+        is_active: {
+            type: 'boolean',
+            description: 'Whether the web tab is active.',
+            example: true
+        },
+        is_from_plugin: {
+            type: 'boolean',
+            description: 'Whether the web tab was installed from a plugin.',
+            example: false
+        },
+        is_jwt_enabled: {
+            type: 'boolean',
+            description: 'Whether JSON Web Token authentication is enabled for the web tab.',
+            example: true
+        },
+        jwt_secret: {
+            type: 'string',
+            description: 'Masked signing secret of the web tab JSON Web Token. Only the last four characters are visible. Returned in single web tab responses only, not in the list response.',
+            example: '****************************************TnA='
+        },
+        jwt_validity: {
+            type: 'integer',
+            description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.',
+            example: 600
+        },
+        updated_time: {
+            type: 'string',
+            description: 'Date when the web tab was last updated.',
+            example: '25/11/2026'
+        }
+    }
+} as const;
+
+export const web_tab_list_itemSchema = {
+    type: 'object',
+    description: 'Web tab object returned in list and status change responses. jwt_secret is not included in these responses. shared_to is included only when shared_mode is selected.',
+    properties: {
+        tab_id: {
+            type: 'string',
+            description: 'Unique identifier of the web tab.',
+            example: '232909000003611001'
+        },
+        name: {
+            type: 'string',
+            description: 'Name of the web tab.',
+            example: 'new-tab'
+        },
+        placeholder: {
+            type: 'string',
+            description: 'Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.',
+            example: 'tb_new_tab'
+        },
+        tab_source: {
+            type: 'string',
+            description: 'Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.',
+            example: 'url'
+        },
+        url: {
+            type: 'string',
+            description: 'URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.',
+            example: 'https://www.zylker.com/login'
+        },
+        shared_mode: {
+            type: 'string',
+            description: 'Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.',
+            example: 'selected'
+        },
+        shared_to: {
+            type: 'array',
+            description: 'Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.',
+            items: {
+                $ref: '#/components/schemas/web-tab-shared-to-response'
+            }
+        },
+        portal_webtab: {
+            type: 'boolean',
+            description: 'Whether this web tab is available in the customer and vendor portals.',
+            example: false
+        },
+        is_zoho_url: {
+            type: 'boolean',
+            description: 'Whether the URL is a Zoho URL.',
+            example: false
+        },
+        is_active: {
+            type: 'boolean',
+            description: 'Whether the web tab is active.',
+            example: true
+        },
+        is_from_plugin: {
+            type: 'boolean',
+            description: 'Whether the web tab was installed from a plugin.',
+            example: false
+        },
+        is_jwt_enabled: {
+            type: 'boolean',
+            description: 'Whether JSON Web Token authentication is enabled for the web tab.',
+            example: true
+        },
+        jwt_validity: {
+            type: 'integer',
+            description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.',
+            example: 600
+        },
+        updated_time: {
+            type: 'string',
+            description: 'Date when the web tab was last updated.',
+            example: '25/11/2026'
+        }
+    }
+} as const;
+
+export const web_tab_shared_to_responseSchema = {
+    type: 'object',
+    required: [
+        'shared_type'
+    ],
+    properties: {
+        shared_type: {
+            type: 'string',
+            description: 'Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.',
+            example: 'user'
+        },
+        shared_type_formatted: {
+            type: 'string',
+            description: 'Display value of the sharing type. For example, <code>Users</code> or <code>Roles</code>.',
+            example: 'Users'
+        },
+        shared_id: {
+            type: 'string',
+            description: 'Unique identifier of the user or role.',
+            example: '982000000567201'
+        },
+        display_name: {
+            type: 'string',
+            description: 'Name of the user or role.',
+            example: 'Kavitha'
+        },
+        permission: {
+            type: 'string',
+            description: 'Permission level of the user or role.',
+            example: 'write'
+        },
+        role_name: {
+            type: 'string',
+            description: 'Role of the user. Returned when <code>shared_type</code> is <code>user</code>.',
+            maxLength: 200,
+            example: 'Admin'
+        },
+        email_id: {
+            type: 'string',
+            description: 'Email address of the user. Returned when <code>shared_type</code> is <code>user</code>.',
+            example: 'kavitha@example.com'
+        },
+        photo_url: {
+            type: 'string',
+            description: 'Profile photo URL of the user. Returned when <code>shared_type</code> is <code>user</code>.',
+            example: 'https://contacts.zoho.com/file?t=user&ID=86737170&fs=thumb'
+        },
+        is_portal_role: {
+            type: 'boolean',
+            description: 'Whether the role is a portal role. Returned when <code>shared_type</code> is <code>role</code>.',
+            example: false
+        }
+    }
+} as const;
+
+export const create_web_tab_requestSchema = {
+    type: 'object',
+    required: [
+        'name'
+    ],
+    properties: {
+        name: {
+            type: 'string',
+            description: 'Name of the web tab.',
+            example: 'new-tab'
+        },
+        url: {
+            type: 'string',
+            description: 'URL of the web page to embed. Required when you create a web tab that loads a URL. Websites that prevent their content from being loaded in another website are rejected. Maximum length: [500] characters.',
+            example: 'https://www.zylker.com/login'
+        },
+        shared_mode: {
+            type: 'string',
+            description: 'Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.',
+            example: 'selected'
+        },
+        shared_to: {
+            type: 'array',
+            description: 'Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.',
+            items: {
+                type: 'object',
+                required: [
+                    'shared_type'
+                ],
+                properties: {
+                    shared_type: {
+                        type: 'string',
+                        description: 'Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.',
+                        example: 'user'
+                    },
+                    shared_id: {
+                        type: 'string',
+                        description: 'ID of the user or role.',
+                        example: '982000000567201'
+                    },
+                    role_name: {
+                        type: 'string',
+                        description: 'Name of the role. Maximum length: [200] characters.',
+                        maxLength: 200
+                    },
+                    permission: {
+                        type: 'string',
+                        description: 'Permission level. Allowed Values: <code>read</code>, <code>write</code>, <code>writeonly</code> and <code>none</code>.'
+                    }
+                }
+            },
+            example: [
+                {
+                    shared_type: 'user',
+                    shared_id: '982000000567201'
+                },
+                {
+                    shared_type: 'role',
+                    shared_id: '982000000567301'
+                }
+            ]
+        },
+        portal_webtab: {
+            type: 'boolean',
+            description: 'Whether this web tab should be available in the customer and vendor portals.',
+            example: false
+        },
+        is_zoho_url: {
+            type: 'boolean',
+            description: 'Whether the URL is a Zoho URL.',
+            example: false
+        },
+        is_jwt_enabled: {
+            type: 'boolean',
+            description: 'Whether JSON Web Token authentication is enabled for the web tab. Defaults to <code>false</code> when not passed.',
+            example: true
+        },
+        jwt_secret: {
+            type: 'string',
+            description: 'Signing secret for the web tab JSON Web Token. Required when <code>is_jwt_enabled</code> is <code>true</code>. Minimum length: [32] characters. Maximum length: [500] characters.',
+            minLength: 32,
+            maxLength: 500,
+            example: 'e7c1f4a92b6d4f0c8a3e5b17d9c2046f8b1a3d5e7f9c0b2d4a6e8f1c3b5d7a90'
+        },
+        jwt_validity: {
+            type: 'integer',
+            description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>. Defaults to <code>10800</code> when not passed.',
+            example: 600
+        }
+    }
+} as const;
+
+export const update_web_tab_requestSchema = {
+    type: 'object',
+    required: [
+        'name'
+    ],
+    properties: {
+        name: {
+            type: 'string',
+            description: 'Name of the web tab.',
+            example: 'tab-1'
+        },
+        url: {
+            type: 'string',
+            description: 'URL of the web page to embed. Websites that prevent their content from being loaded in another website are rejected. Maximum length: [500] characters.',
+            example: 'https://www.zylker.com/login'
+        },
+        shared_mode: {
+            type: 'string',
+            description: 'Sharing mode. Allowed Values: <code>all</code>, <code>onlyme</code> and <code>selected</code>.',
+            example: 'selected'
+        },
+        shared_to: {
+            type: 'array',
+            description: 'Users and roles the web tab is shared with. Returned when <code>shared_mode</code> is <code>selected</code>.',
+            items: {
+                type: 'object',
+                required: [
+                    'shared_type'
+                ],
+                properties: {
+                    shared_type: {
+                        type: 'string',
+                        description: 'Type of sharing. Allowed Values: <code>user</code> and <code>role</code>.',
+                        example: 'user'
+                    },
+                    shared_id: {
+                        type: 'string',
+                        description: 'ID of the user or role.',
+                        example: '982000000567201'
+                    },
+                    role_name: {
+                        type: 'string',
+                        description: 'Name of the role. Maximum length: [200] characters.',
+                        maxLength: 200
+                    },
+                    permission: {
+                        type: 'string',
+                        description: 'Permission level. Allowed Values: <code>read</code>, <code>write</code>, <code>writeonly</code> and <code>none</code>.'
+                    }
+                }
+            },
+            example: [
+                {
+                    shared_type: 'role',
+                    shared_id: '982000000567301'
+                },
+                {
+                    shared_type: 'user',
+                    shared_id: '982000000567201'
+                }
+            ]
+        },
+        portal_webtab: {
+            type: 'boolean',
+            description: 'Whether this web tab should be available in the customer and vendor portals.',
+            example: false
+        },
+        is_zoho_url: {
+            type: 'boolean',
+            description: 'Whether the URL is a Zoho URL.',
+            example: false
+        },
+        is_jwt_enabled: {
+            type: 'boolean',
+            description: 'Whether JSON Web Token authentication is enabled for the web tab. When not passed, JSON Web Token authentication is disabled for the web tab.',
+            example: true
+        },
+        jwt_secret: {
+            type: 'string',
+            description: 'Signing secret for the web tab JSON Web Token. Pass it to set or change the secret. When not passed, the existing secret is kept. Minimum length: [32] characters. Maximum length: [500] characters.',
+            minLength: 32,
+            maxLength: 500,
+            example: 'e7c1f4a92b6d4f0c8a3e5b17d9c2046f8b1a3d5e7f9c0b2d4a6e8f1c3b5d7a90'
+        },
+        jwt_validity: {
+            type: 'integer',
+            description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>. Defaults to <code>10800</code> when not passed.',
+            example: 10800
+        }
+    }
+} as const;
+
+export const create_web_tab_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            readOnly: true,
+            example: 0
+        },
+        message: {
+            type: 'string',
+            readOnly: true,
+            example: 'Web Tab created.'
+        },
+        tab: {
+            $ref: '#/components/schemas/web-tab-response'
+        }
+    }
+} as const;
+
+export const update_web_tab_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            readOnly: true,
+            example: 0
+        },
+        message: {
+            type: 'string',
+            readOnly: true,
+            example: 'Web Tab edited.'
+        },
+        tab: {
+            $ref: '#/components/schemas/web-tab-response'
+        }
+    }
+} as const;
+
+export const get_web_tab_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            readOnly: true,
+            example: 0
+        },
+        message: {
+            type: 'string',
+            readOnly: true,
+            example: 'success'
+        },
+        tab: {
+            $ref: '#/components/schemas/web-tab-response'
+        }
+    }
+} as const;
+
+export const list_web_tabs_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            readOnly: true,
+            example: 0
+        },
+        message: {
+            type: 'string',
+            readOnly: true,
+            example: 'success'
+        },
+        tabs: {
+            type: 'array',
+            items: {
+                $ref: '#/components/schemas/web-tab-list-item'
+            }
+        }
+    }
+} as const;
+
+export const delete_web_tab_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            readOnly: true,
+            example: 0
+        },
+        message: {
+            type: 'string',
+            readOnly: true,
+            example: 'Web Tab deleted.'
+        }
+    }
+} as const;
+
+export const update_web_tab_status_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            readOnly: true,
+            example: 0
+        },
+        message: {
+            type: 'string',
+            readOnly: true,
+            example: 'Web Tab status changed successfully.'
+        },
+        data: {
+            $ref: '#/components/schemas/web-tab-list-item'
+        }
+    }
+} as const;
+
+export const portal_web_tabSchema = {
+    type: 'object',
+    properties: {
+        tab_id: {
+            type: 'string',
+            description: 'Unique identifier of the web tab.',
+            example: '982000000567001'
+        },
+        name: {
+            type: 'string',
+            description: 'Name of the web tab.',
+            example: 'Analytics Dashboard'
+        },
+        placeholder: {
+            type: 'string',
+            description: 'Placeholder token of the web tab. Pattern: <code>tb_</code> followed by lowercase letters, numbers, or underscores.',
+            example: 'tb_analytics_dashboard'
+        },
+        tab_source: {
+            type: 'string',
+            description: 'Source of the web tab. Allowed Values: <code>url</code> and <code>widget</code>.',
+            example: 'url'
+        },
+        url: {
+            type: 'string',
+            description: 'URL of the web page to embed. Empty when <code>tab_source</code> is <code>widget</code>.',
+            example: 'https://www.zylker.com/login'
+        },
+        shared_mode: {
+            type: 'string',
+            description: 'Sharing mode of the web tab. Always <code>portal_users</code> in this list.',
+            example: 'portal_users'
+        },
+        portal_webtab: {
+            type: 'boolean',
+            description: 'Whether this web tab is available in the customer and vendor portals.',
+            example: true
+        },
+        is_active: {
+            type: 'boolean',
+            description: 'Whether the web tab is active.',
+            example: true
+        },
+        is_zoho_url: {
+            type: 'boolean',
+            description: 'Whether the URL is a Zoho URL.',
+            example: false
+        },
+        is_from_plugin: {
+            type: 'boolean',
+            description: 'Whether the web tab was installed from a plugin.',
+            example: false
+        },
+        is_jwt_enabled: {
+            type: 'boolean',
+            description: 'Whether JSON Web Token authentication is enabled for the web tab.',
+            example: true
+        },
+        jwt_validity: {
+            type: 'integer',
+            description: 'Token lifetime in seconds. Allowed Values: <code>600</code>, <code>1800</code>, <code>3600</code> and <code>10800</code>.',
+            example: 10800
+        },
+        updated_time: {
+            type: 'string',
+            description: 'Date when the web tab was last updated.',
+            example: '15/10/2026'
+        },
+        embed_app_id: {
+            type: 'string',
+            description: 'Identifier of the embedded application. Returned when <code>tab_source</code> is <code>widget</code>.',
+            example: '982000000567101'
+        },
+        embed_app_name: {
+            type: 'string',
+            description: 'Name of the embedded application. Returned when <code>tab_source</code> is <code>widget</code>.',
+            example: 'Analytics Widget'
+        },
+        resource_id: {
+            type: 'string',
+            description: 'Widget identifier used as the web tab link. Returned when <code>tab_source</code> is <code>widget</code>.',
+            example: '982000000567102'
+        }
+    }
+} as const;
+
+export const list_portal_web_tabs_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            readOnly: true,
+            example: 0
+        },
+        message: {
+            type: 'string',
+            readOnly: true,
+            example: 'success'
+        },
+        tabs: {
+            type: 'array',
+            description: 'Portal web tabs configured for the organization.',
+            items: {
+                $ref: '#/components/schemas/portal-web-tab'
+            }
+        }
+    }
+} as const;
+
+export const debug_web_tab_jwt_requestSchema = {
+    type: 'object',
+    required: [
+        'jwt_token'
+    ],
+    properties: {
+        jwt_token: {
+            type: 'string',
+            description: 'JSON Web Token to verify. Allowed characters are letters, numbers, and <code>_</code>, <code>-</code>, <code>.</code>, <code>=</code>. Maximum length: [4096] characters.',
+            maxLength: 4096,
+            example: 'eyJhbGciOiJIUzI1NiJ9.eyJ0YWJfaWQiOiI5ODIwMDAwMDA1NjcwMDEifQ.example-signature'
+        }
+    }
+} as const;
+
+export const web_tab_jwt_payloadSchema = {
+    type: 'object',
+    properties: {
+        iat: {
+            type: 'integer',
+            description: 'Time at which the token was issued, as a Unix timestamp in seconds.',
+            example: 1795606558
+        },
+        exp: {
+            type: 'integer',
+            description: 'Time at which the token expires, as a Unix timestamp in seconds.',
+            example: 1795607158
+        },
+        organization_id: {
+            type: 'string',
+            description: 'Organization identifier stored in the token.',
+            example: '10234695'
+        },
+        user_id: {
+            type: 'string',
+            description: 'User or contact person identifier stored in the token.',
+            example: '982000000567301'
+        },
+        customer_id: {
+            type: 'string',
+            description: 'Customer or vendor identifier stored in the token. Present for a client portal session. For a vendor portal session, this is the vendor ID.',
+            example: '982000000567302'
+        },
+        token_type: {
+            type: 'string',
+            description: 'Type of token. Allowed Value: <code>access</code>.',
+            example: 'access'
+        },
+        tab_id: {
+            type: 'string',
+            description: 'Unique identifier of the web tab stored in the token.',
+            example: '982000000567001'
+        }
+    }
+} as const;
+
+export const web_tab_jwt_debug_resultSchema = {
+    type: 'object',
+    properties: {
+        is_signature_valid: {
+            type: 'boolean',
+            description: 'Whether the token signature matches the web tab signing secret.',
+            example: true
+        },
+        is_token_expired: {
+            type: 'boolean',
+            description: 'Whether the token expiration time is in the past.',
+            example: false
+        },
+        expires_at: {
+            type: 'string',
+            description: 'Formatted expiration time of the token. Empty when the token has no expiration time or cannot be decoded.',
+            example: '25/11/2026 05:15 PM'
+        },
+        payload: {
+            $ref: '#/components/schemas/web-tab-jwt-payload'
+        }
+    }
+} as const;
+
+export const debug_web_tab_jwt_responseSchema = {
+    type: 'object',
+    properties: {
+        code: {
+            type: 'integer',
+            readOnly: true,
+            example: 0
+        },
+        message: {
+            type: 'string',
+            readOnly: true,
+            description: 'Result message. A failure message is returned when the token is missing, invalid, or JSON Web Token authentication is not enabled.',
+            example: 'success'
+        },
+        data: {
+            $ref: '#/components/schemas/web-tab-jwt-debug-result'
+        }
+    }
+} as const;
+
 export const create_a_bank_account_responseWritableSchema = {
     type: 'object',
     properties: {
@@ -57171,6 +58429,15 @@ export const billWritableSchema = {
         gst_no: {
             $ref: '#/components/schemas/gst_no'
         },
+        shipping_gst_no: {
+            $ref: '#/components/schemas/shipping_gst_no'
+        },
+        shipping_trader_name: {
+            $ref: '#/components/schemas/shipping_trader_name'
+        },
+        shipping_legal_name: {
+            $ref: '#/components/schemas/shipping_legal_name'
+        },
         gst_treatment: {
             $ref: '#/components/schemas/gst_treatment'
         },
@@ -57338,6 +58605,30 @@ export const billWritableSchema = {
         },
         billing_address: {
             $ref: '#/components/schemas/billing_address'
+        },
+        shipping_address_id: {
+            $ref: '#/components/schemas/shipping_address_id'
+        },
+        shipping_address: {
+            $ref: '#/components/schemas/shipping_address'
+        },
+        attention: {
+            $ref: '#/components/schemas/delivery_attention'
+        },
+        delivery_org_address_id: {
+            $ref: '#/components/schemas/delivery_org_address_id'
+        },
+        delivery_customer_id: {
+            $ref: '#/components/schemas/delivery_customer_id'
+        },
+        delivery_customer_address_id: {
+            $ref: '#/components/schemas/delivery_customer_address_id'
+        },
+        delivery_customer_name: {
+            $ref: '#/components/schemas/delivery_customer_name'
+        },
+        delivery_address: {
+            $ref: '#/components/schemas/delivery_address'
         },
         payments: {
             $ref: '#/components/schemas/payments'
@@ -58363,6 +59654,9 @@ export const update_a_contact_responseWritableSchema = {
                 legal_name: {
                     $ref: '#/components/schemas/legal_name'
                 },
+                trader_name: {
+                    $ref: '#/components/schemas/trader_name'
+                },
                 is_tds_registered: {
                     $ref: '#/components/schemas/is_tds_registered'
                 },
@@ -58574,6 +59868,9 @@ export const get_contact_responseWritableSchema = {
                 },
                 legal_name: {
                     $ref: '#/components/schemas/legal_name'
+                },
+                trader_name: {
+                    $ref: '#/components/schemas/trader_name'
                 },
                 is_tds_registered: {
                     $ref: '#/components/schemas/is_tds_registered'
@@ -71158,6 +72455,15 @@ export const update_vendor_credit_responseWritableSchema = {
                 gst_no: {
                     $ref: '#/components/schemas/gst_no'
                 },
+                shipping_gst_no: {
+                    $ref: '#/components/schemas/shipping_gst_no'
+                },
+                shipping_trader_name: {
+                    $ref: '#/components/schemas/shipping_trader_name'
+                },
+                shipping_legal_name: {
+                    $ref: '#/components/schemas/shipping_legal_name'
+                },
                 gst_treatment: {
                     $ref: '#/components/schemas/gst_treatment'
                 },
@@ -71430,6 +72736,30 @@ export const update_vendor_credit_responseWritableSchema = {
                 },
                 tags: {
                     $ref: '#/components/schemas/tags_response'
+                },
+                shipping_address_id: {
+                    $ref: '#/components/schemas/shipping_address_id'
+                },
+                shipping_address: {
+                    $ref: '#/components/schemas/shipping_address'
+                },
+                attention: {
+                    $ref: '#/components/schemas/delivery_attention'
+                },
+                delivery_org_address_id: {
+                    $ref: '#/components/schemas/delivery_org_address_id'
+                },
+                delivery_customer_id: {
+                    $ref: '#/components/schemas/delivery_customer_id'
+                },
+                delivery_customer_address_id: {
+                    $ref: '#/components/schemas/delivery_customer_address_id'
+                },
+                delivery_customer_name: {
+                    $ref: '#/components/schemas/delivery_customer_name'
+                },
+                delivery_address: {
+                    $ref: '#/components/schemas/delivery_address'
                 }
             }
         }
@@ -71468,6 +72798,15 @@ export const get_vendor_credit_responseWritableSchema = {
                 },
                 gst_no: {
                     $ref: '#/components/schemas/gst_no'
+                },
+                shipping_gst_no: {
+                    $ref: '#/components/schemas/shipping_gst_no'
+                },
+                shipping_trader_name: {
+                    $ref: '#/components/schemas/shipping_trader_name'
+                },
+                shipping_legal_name: {
+                    $ref: '#/components/schemas/shipping_legal_name'
                 },
                 gst_treatment: {
                     $ref: '#/components/schemas/gst_treatment'
@@ -71708,6 +73047,30 @@ export const get_vendor_credit_responseWritableSchema = {
                 },
                 last_modified_time: {
                     $ref: '#/components/schemas/last_modified_time'
+                },
+                shipping_address_id: {
+                    $ref: '#/components/schemas/shipping_address_id'
+                },
+                shipping_address: {
+                    $ref: '#/components/schemas/shipping_address'
+                },
+                attention: {
+                    $ref: '#/components/schemas/delivery_attention'
+                },
+                delivery_org_address_id: {
+                    $ref: '#/components/schemas/delivery_org_address_id'
+                },
+                delivery_customer_id: {
+                    $ref: '#/components/schemas/delivery_customer_id'
+                },
+                delivery_customer_address_id: {
+                    $ref: '#/components/schemas/delivery_customer_address_id'
+                },
+                delivery_customer_name: {
+                    $ref: '#/components/schemas/delivery_customer_name'
+                },
+                delivery_address: {
+                    $ref: '#/components/schemas/delivery_address'
                 }
             }
         }
@@ -72480,6 +73843,76 @@ export const get_vendor_payment_email_content_responseWritableSchema = {
                 type: 'string'
             },
             example: []
+        }
+    }
+} as const;
+
+export const create_web_tab_responseWritableSchema = {
+    type: 'object',
+    properties: {
+        tab: {
+            $ref: '#/components/schemas/web-tab-response'
+        }
+    }
+} as const;
+
+export const update_web_tab_responseWritableSchema = {
+    type: 'object',
+    properties: {
+        tab: {
+            $ref: '#/components/schemas/web-tab-response'
+        }
+    }
+} as const;
+
+export const get_web_tab_responseWritableSchema = {
+    type: 'object',
+    properties: {
+        tab: {
+            $ref: '#/components/schemas/web-tab-response'
+        }
+    }
+} as const;
+
+export const list_web_tabs_responseWritableSchema = {
+    type: 'object',
+    properties: {
+        tabs: {
+            type: 'array',
+            items: {
+                $ref: '#/components/schemas/web-tab-list-item'
+            }
+        }
+    }
+} as const;
+
+export const update_web_tab_status_responseWritableSchema = {
+    type: 'object',
+    properties: {
+        data: {
+            $ref: '#/components/schemas/web-tab-list-item'
+        }
+    }
+} as const;
+
+export const list_portal_web_tabs_responseWritableSchema = {
+    type: 'object',
+    properties: {
+        tabs: {
+            type: 'array',
+            description: 'Portal web tabs configured for the organization.',
+            items: {
+                $ref: '#/components/schemas/portal-web-tab'
+            }
+        }
+    }
+} as const;
+
+export const debug_web_tab_jwt_responseWritableSchema = {
+    type: 'object',
+    properties: {
+        data: {
+            $ref: '#/components/schemas/web-tab-jwt-debug-result'
         }
     }
 } as const;
